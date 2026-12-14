@@ -43,7 +43,7 @@ PROVIDER_PRESETS: Dict[str, Dict[str, str]] = {
         "label": "9Router Lokal",
         "base_url": "http://localhost:20128/v1",
         "example_model": "skripsi-combo",
-        "needs_key": "0",
+        "needs_key": "1",
     },
     "ollama_local": {
         "label": "Ollama Lokal",
@@ -201,14 +201,27 @@ def is_local_endpoint(base_url: str) -> bool:
     return low.startswith("http://localhost") or low.startswith("http://127.0.0.1") or low.startswith("https://localhost")
 
 
+def requires_api_key(base_url: str, preset: str = "") -> bool:
+    p = (preset or "").strip().lower()
+    if p in ("ollama_local", "lmstudio_local"):
+        return False
+    if p == "ninerouter_local":
+        return True
+    low = (base_url or "").strip().lower()
+    if is_local_endpoint(low) and (":11434" in low or ":1234" in low):
+        return False
+    return True
+
+
 def is_api_configured(cfg: Optional[Dict[str, Any]] = None) -> bool:
     c = cfg or load_local_settings()
     base_url = (c.get("llm_base_url") or "").strip()
     model = (c.get("llm_model") or "").strip()
     api_key = (c.get("llm_api_key") or "").strip()
+    preset = (c.get("provider_preset") or "").strip()
     if not base_url or not model:
         return False
-    if api_key or is_local_endpoint(base_url):
+    if api_key or not requires_api_key(base_url, preset):
         return True
     return False
 

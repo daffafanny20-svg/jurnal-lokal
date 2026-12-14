@@ -1,3 +1,4 @@
+import html
 import os
 import socket
 import sys
@@ -21,6 +22,24 @@ if sys.stdout is None:
 if sys.stderr is None:
     sys.stderr = open(os.devnull, "w", encoding="utf-8")
 
+_LOADING_HTML = """<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><title>JurnalKu Lokal</title>
+<style>
+  body { margin:0; font-family:'Segoe UI',system-ui,sans-serif; background:#0f172a; color:#f8fafc;
+         display:flex; align-items:center; justify-content:center; height:100vh; text-align:center; }
+  .box { max-width:420px; padding:32px; }
+  .spinner { width:44px; height:44px; margin:0 auto 18px; border:4px solid rgba(255,255,255,0.16);
+             border-top-color:#10b981; border-radius:50%; animation:spin 0.8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  h2 { margin:0 0 8px; font-size:20px; font-weight:700; }
+  p { margin:0; font-size:13.5px; color:#94a3b8; line-height:1.5; }
+</style></head>
+<body><div class="box">
+  <div class="spinner"></div>
+  <h2>JurnalKu Lokal</h2>
+  <p>Menyiapkan workspace penulisan artikel jurnal...</p>
+</div></body></html>"""
+
 
 def _find_available_port(preferred: int = 8081) -> int:
     for p in [preferred, *range(8081, 8100)]:
@@ -35,14 +54,14 @@ def _find_available_port(preferred: int = 8081) -> int:
         return int(s.getsockname()[1])
 
 
-def _wait_for_port(host: str, port: int, timeout: float = 25.0) -> bool:
+def _wait_for_port(host: str, port: int, timeout: float = 35.0) -> bool:
     deadline = time.time() + timeout
     while time.time() < deadline:
         try:
-            with socket.create_connection((host, port), timeout=0.5):
+            with socket.create_connection((host, port), timeout=0.4):
                 return True
         except OSError:
-            time.sleep(0.25)
+            time.sleep(0.2)
     return False
 
 
@@ -51,17 +70,32 @@ def main() -> None:
     port = _find_available_port(preferred_port)
     url = f"http://127.0.0.1:{port}"
 
-    from backend.app.main import app
+    server_holder: dict = {"server": None, "error": ""}
 
-    config = uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning", use_colors=False)
-    server = uvicorn.Server(config)
-    server_thread = threading.Thread(target=server.run, daemon=True)
+    def _run_backend() -> None:
+        try:
+            from backend.app.main import app
+
+            config = uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning", use_colors=False)
+            srv = uvicorn.Server(config)
+            server_holder["server"] = srv
+            srv.run()
+        except Exception:
+            tb = traceback.format_exc()
+            server_holder["error"] = tb
+            err_path = os.path.join(APP_DIR, "jurnal_lokal_error.log")
+            try:
+                with open(err_path, "w", encoding="utf-8") as f:
+                    f.write(tb)
+            except Exception:
+                pass
+
+    server_thread = threading.Thread(target=_run_backend, daemon=True)
     server_thread.start()
 
-    if not _wait_for_port("127.0.0.1", port, timeout=25.0):
-        raise RuntimeError(f"Server lokal gagal menyala pada port {port}.")
-
     if os.getenv("JURNAL_NO_BROWSER") == "1":
+        if not _wait_for_port("127.0.0.1", port, timeout=35.0):
+            raise RuntimeError(server_holder["error"] or f"Server gagal menyala di port {port}.")
         while server_thread.is_alive():
             server_thread.join(timeout=0.5)
         return
@@ -71,25 +105,39 @@ def main() -> None:
 
         webview.settings["ALLOW_DOWNLOADS"] = True
         webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = True
-        webview.create_window(
+        win = webview.create_window(
             "JurnalKu Lokal — Penulisan Artikel Jurnal Ilmiah",
-            url,
+            html=_LOADING_HTML,
             width=1280,
             height=840,
             min_size=(960, 640),
             text_select=True,
         )
+
+        def _wait_and_navigate(window, target_port: int, target_url: str) -> None:
+            ok = _wait_for_port("127.0.0.1", target_port, timeout=35.0)
+            if ok and not server_holder["error"]:
+                window.load_url(target_url)
+            else:
+                msg = html.escape((server_holder["error"] or "Server gagal merespons.")[:1200])
+                window.load_html(
+                    f"<html><body style='font-family:sans-serif;padding:28px;background:#0f172a;color:#fecaca;'>"
+                    f"<h3>Gagal Menjalankan JurnalKu Lokal</h3><pre style='white-space:pre-wrap;'>{msg}</pre></body></html>"
+                )
+
         try:
-            webview.start(gui="edgechromium")
+            webview.start(_wait_and_navigate, args=(win, port, url), gui="edgechromium")
         except Exception:
-            webview.start()
+            webview.start(_wait_and_navigate, args=(win, port, url))
     except Exception:
-        # Fallback aman ke browser default jika WebView2 tidak tersedia di PC user
-        webbrowser.open(url)
+        if _wait_for_port("127.0.0.1", port, timeout=35.0):
+            webbrowser.open(url)
         while server_thread.is_alive():
             server_thread.join(timeout=0.5)
     finally:
-        server.should_exit = True
+        srv = server_holder.get("server")
+        if srv is not None:
+            srv.should_exit = True
         server_thread.join(timeout=3.0)
 
 

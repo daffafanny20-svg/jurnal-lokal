@@ -72,8 +72,9 @@ function ensureLocalApiModal() {
 
             <form id="local-api-settings-form" style="display:flex; flex-direction:column; gap:11px;">
                 <div>
-                    <label style="font-size:12px; font-weight:700; display:block; margin-bottom:4px;">Preset Provider AI</label>
-                    <select id="api-provider-preset" style="width:100%; margin:0; padding:0 10px;"></select>
+                    <label style="font-size:12px; font-weight:700; display:block; margin-bottom:6px;">Preset Provider AI (1-Klik)</label>
+                    <input type="hidden" id="api-provider-preset" value="openai">
+                    <div id="api-provider-pills" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
                 </div>
 
                 <div>
@@ -154,7 +155,7 @@ function ensureLocalApiModal() {
                 <div id="api-settings-feedback" style="font-size:12.5px; font-weight:600; min-height:18px;"></div>
 
                 <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; margin-top:4px;">
-                    <button type="button" id="btn-test-local-api" style="width:auto; margin:0; background:#0284c7; color:#fff; border:none; padding:9px 15px; border-radius:8px; font-weight:700; cursor:pointer;">Tes Koneksi API</button>
+                    <button type="button" id="btn-test-local-api" style="width:auto; margin:0; background:#0284c7; color:#fff; border:none; padding:9px 15px; border-radius:8px; font-weight:700; cursor:pointer;">Validasi &amp; Tes Koneksi API</button>
                     <button type="submit" id="btn-save-local-api" style="width:auto; margin:0; background:#059669; color:#fff; border:none; padding:9px 18px; border-radius:8px; font-weight:700; cursor:pointer;">Simpan Pengaturan</button>
                 </div>
             </form>
@@ -194,22 +195,14 @@ function ensureLocalApiModal() {
         }
     });
 
-    document.getElementById('api-provider-preset')?.addEventListener('change', (e) => {
-        const key = e.target.value;
-        const presets = (_cachedLocalApiState && _cachedLocalApiState.presets) || {};
-        const p = presets[key];
-        if (!p) return;
-        const baseInp = document.getElementById('api-base-url');
-        const modInp = document.getElementById('api-llm-model');
-        if (baseInp && p.base_url) baseInp.value = p.base_url;
-        if (modInp && p.example_model) modInp.value = p.example_model;
-    });
-
     document.getElementById('btn-test-local-api')?.addEventListener('click', async () => {
         const fb = document.getElementById('api-settings-feedback');
         const btn = document.getElementById('btn-test-local-api');
-        if (btn) { btn.disabled = true; btn.textContent = 'Menguji koneksi...'; }
-        if (fb) { fb.style.color = '#0284c7'; fb.textContent = 'Menghubungi endpoint API...'; }
+        if (btn) { btn.disabled = true; btn.textContent = 'Memvalidasi API...'; }
+        if (fb) {
+            fb.style.color = '#0284c7';
+            fb.innerHTML = 'Menguji koneksi ke endpoint &amp; model yang diisi...';
+        }
         try {
             const res = await fetch('/api/local-settings/test', {
                 method: 'POST',
@@ -219,18 +212,30 @@ function ensureLocalApiModal() {
                     llm_base_url: document.getElementById('api-base-url')?.value.trim() || '',
                     llm_api_key: document.getElementById('api-llm-key')?.value.trim() || '',
                     llm_model: document.getElementById('api-llm-model')?.value.trim() || '',
+                    humanize_model: document.getElementById('api-humanize-model')?.value.trim() || '',
+                    judge_model: document.getElementById('api-judge-model')?.value.trim() || '',
+                    search_model: document.getElementById('api-search-model')?.value.trim() || '',
                 })
             });
             const data = await res.json();
-            if (data.ok) {
-                if (fb) {
+            if (fb) {
+                const results = Array.isArray(data.results) ? data.results : [];
+                if (results.length > 0) {
+                    const rows = results.map(r => {
+                        if (r.ok) {
+                            return `<div style="color:#065f46;">&#10003; <strong>${_escApiHtml(r.role)}</strong> (<code>${_escApiHtml(r.model)}</code>) &mdash; ${r.latency_ms} ms &bull; Balas: "${_escApiHtml(r.reply_preview)}"</div>`;
+                        }
+                        return `<div style="color:#b91c1c;">&#10007; <strong>${_escApiHtml(r.role)}</strong> (<code>${_escApiHtml(r.model)}</code>) &mdash; ${_escApiHtml(r.error)}</div>`;
+                    }).join('');
+                    const bg = data.ok ? '#ecfdf5' : '#fef2f2';
+                    const bd = data.ok ? '#a7f3d0' : '#fecaca';
+                    fb.innerHTML = `<div style="padding:9px 11px; border-radius:8px; border:1px solid ${bd}; background:${bg}; display:flex; flex-direction:column; gap:4px; font-weight:500;">${rows}</div>`;
+                } else if (data.ok) {
                     fb.style.color = '#059669';
                     fb.textContent = `Koneksi Berhasil (${data.latency_ms} ms) — Model "${data.model}" membalas: "${data.reply_preview}"`;
-                }
-            } else {
-                if (fb) {
+                } else {
                     fb.style.color = '#dc2626';
-                    fb.textContent = `Koneksi Gagal: ${data.error || 'Tidak diketahui'}`;
+                    fb.textContent = `Validasi Gagal: ${data.error || 'Tidak diketahui'}`;
                 }
             }
         } catch (err) {
@@ -239,7 +244,7 @@ function ensureLocalApiModal() {
                 fb.textContent = `Gagal menghubungi server lokal: ${err.message}`;
             }
         } finally {
-            if (btn) { btn.disabled = false; btn.textContent = 'Tes Koneksi API'; }
+            if (btn) { btn.disabled = false; btn.textContent = 'Validasi & Tes Koneksi API'; }
         }
     });
 
@@ -291,14 +296,54 @@ function ensureLocalApiModal() {
     });
 }
 
+function renderProviderPills(presets, activeKey) {
+    const wrap = document.getElementById('api-provider-pills');
+    const hiddenInp = document.getElementById('api-provider-preset');
+    if (!wrap || !presets) return;
+    const current = activeKey || (hiddenInp ? hiddenInp.value : '') || 'openai';
+    if (hiddenInp) hiddenInp.value = current;
+
+    wrap.innerHTML = Object.entries(presets).map(([k, v]) => {
+        const isActive = k === current;
+        const bg = isActive ? '#4f46e5' : '#f1f5f9';
+        const fg = isActive ? '#ffffff' : '#334155';
+        const bd = isActive ? '#4f46e5' : '#cbd5e1';
+        return `<button type="button" class="api-preset-pill" data-preset-key="${_escApiHtml(k)}" style="width:auto; min-height:32px !important; margin:0; padding:5px 11px !important; font-size:12px !important; font-weight:600; border-radius:999px !important; border:1px solid ${bd}; background:${bg}; color:${fg}; cursor:pointer;">${_escApiHtml(v.label || k)}</button>`;
+    }).join('');
+
+    wrap.querySelectorAll('.api-preset-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-preset-key') || 'custom';
+            const p = presets[key] || {};
+            if (hiddenInp) hiddenInp.value = key;
+            const baseInp = document.getElementById('api-base-url');
+            const modInp = document.getElementById('api-llm-model');
+            const keyInp = document.getElementById('api-llm-key');
+            if (key === 'custom') {
+                if (baseInp) { baseInp.value = ''; baseInp.focus(); }
+                if (modInp) modInp.value = '';
+            } else {
+                if (baseInp) baseInp.value = p.base_url || '';
+                if (modInp && p.example_model) modInp.value = p.example_model;
+            }
+            if (keyInp) {
+                if (key === 'ninerouter_local') {
+                    keyInp.placeholder = 'Wajib: tempel API Key dari dashboard 9Router Anda';
+                } else if (p.needs_key === '0') {
+                    keyInp.placeholder = 'Opsional untuk server lokal (boleh dikosongkan)';
+                } else {
+                    keyInp.placeholder = 'Masukkan API Key baru (kosongkan jika tidak ingin mengubah)';
+                }
+            }
+            renderProviderPills(presets, key);
+        });
+    });
+}
+
 function populateLocalApiModal(state) {
     if (!state) return;
-    const presetSel = document.getElementById('api-provider-preset');
-    if (presetSel && state.presets) {
-        presetSel.innerHTML = Object.entries(state.presets).map(([k, v]) =>
-            `<option value="${_escApiHtml(k)}">${_escApiHtml(v.label || k)}</option>`
-        ).join('');
-        presetSel.value = state.provider_preset || 'openai';
+    if (state.presets) {
+        renderProviderPills(state.presets, state.provider_preset || 'openai');
     }
     const setVal = (id, val) => {
         const el = document.getElementById(id);
