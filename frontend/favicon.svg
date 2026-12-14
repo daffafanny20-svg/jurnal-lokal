@@ -1,0 +1,15 @@
+<svg width="64" height="64" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lstFavGrad" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"/>
+      <stop offset="0.55" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="11" fill="url(#lstFavGrad)"/>
+  <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10.25" stroke="white" stroke-opacity="0.25" stroke-width="1.5"/>
+  <path d="M10 16.5L20 11.5L30 16.5L20 21.5L10 16.5Z" stroke="white" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M14 19V25.5C14 27.2 16.7 28.5 20 28.5C23.3 28.5 26 27.2 26 25.5V19" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29.5 17V23.5" stroke="#FDE047" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="29.5" cy="25.2" r="1.4" fill="#FDE047"/>
+</svg>

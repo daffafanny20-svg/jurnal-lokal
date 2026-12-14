@@ -1,0 +1,976 @@
+/* ==========================================================================
+   Lazy Student Tools — Light Academic Landing Page (Selaras Tema Home)
+   ========================================================================== */
+.lst-landing {
+    background: var(--bg-app);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+.lst-wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.lst-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 950;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
+    color: #ffffff;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.14);
+}
+.lst-topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.lst-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.lst-brand-name {
+    font-size: 1.28rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+.lst-brand-pill {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #c7d2fe;
+    background: rgba(255, 255, 255, 0.11);
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+.lst-nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+.lst-nav-link {
+    color: #e0e7ff;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: color 0.15s ease;
+}
+.lst-nav-link:hover {
+    color: #ffffff;
+}
+.lst-btn-primary {
+    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+    color: #ffffff;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.3);
+}
+.lst-btn-primary:hover {
+    background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+    transform: translateY(-1px);
+}
+.lst-btn-outline {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1.5px solid #cbd5e1;
+    padding: 9px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+.lst-btn-outline:hover {
+    border-color: #6366f1;
+    color: #4f46e5;
+}
+.lst-btn-lg {
+    padding: 12px 24px;
+    font-size: 0.94rem;
+}
+
+/* Hero */
+.lst-hero {
+    padding: 46px 0 56px;
+    background: radial-gradient(circle at 50% 0%, #e0e7ff 0%, #f4f6fb 58%);
+}
+.lst-hero-copy {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 34px;
+}
+.lst-pill-indigo {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4f46e5;
+    border: 1px solid #c7d2fe;
+    padding: 4px 13px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+.lst-hero-copy h1 {
+    font-size: clamp(1.95rem, 4.2vw, 2.95rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: #0f172a;
+    margin: 0 0 14px;
+}
+.lst-text-accent {
+    color: #4f46e5;
+}
+.lst-hero-copy p {
+    font-size: 1rem;
+    color: #475569;
+    line-height: 1.65;
+    margin: 0 0 24px;
+}
+.lst-hero-cta {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Interactive Feature Showcase */
+.lst-showcase-shell {
+    max-width: 1020px;
+    margin: 0 auto;
+}
+.lst-showcase-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+}
+.lst-tab {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    color: #475569;
+    padding: 10px 12px;
+    border-radius: 11px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-xs);
+}
+.lst-tab.active {
+    background: #eef2ff;
+    border-color: #4f46e5;
+    color: #4f46e5;
+}
+.lst-browser-frame {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.14);
+}
+.lst-browser-bar {
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.lst-dots {
+    display: flex;
+    gap: 6px;
+}
+.lst-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #cbd5e1;
+}
+.lst-dots span:nth-child(1) { background: #f87171; }
+.lst-dots span:nth-child(2) { background: #fbbf24; }
+.lst-dots span:nth-child(3) { background: #34d399; }
+.lst-url-bar {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 4px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #475569;
+}
+.lst-frame-open {
+    background: #4f46e5;
+    color: #ffffff;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.lst-slides-viewport {
+    background: #f4f6fb;
+    padding: 18px;
+}
+.lst-slide {
+    display: none;
+}
+.lst-slide.active {
+    display: block;
+}
+.lst-mock-layout {
+    display: grid;
+    grid-template-columns: 215px 1fr;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+}
+.lst-mock-side {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    border-right: 1px solid #e2e8f0;
+    padding-right: 12px;
+}
+.lst-mock-menu {
+    padding: 9px 11px;
+    border-radius: 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1e293b;
+    background: #f8fafc;
+}
+.lst-mock-menu small {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #64748b;
+}
+.lst-mock-menu.active {
+    background: #eef2ff;
+    color: #4f46e5;
+    border: 1px solid #c7d2fe;
+}
+.lst-mock-main {
+    min-width: 0;
+}
+.lst-mini-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #4f46e5;
+    background: #eef2ff;
+    padding: 2px 9px;
+    border-radius: 999px;
+}
+.lst-mock-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
+    border: 1px solid #dce4ff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+.lst-mock-hero h4 {
+    margin: 5px 0 3px;
+    font-size: 0.98rem;
+}
+.lst-mock-hero p {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #64748b;
+}
+.lst-mini-btn-soft {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+.lst-mini-btn-primary {
+    background: #4f46e5;
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+.lst-mock-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.lst-mock-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.lst-mock-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+.lst-mock-ico.indigo { background: #eef2ff; }
+.lst-mock-ico.green { background: #ecfdf5; }
+.lst-mock-ico.purple { background: #f3e8ff; }
+.lst-mock-item strong { font-size: 0.84rem; color: #0f172a; }
+.lst-mock-item span { font-size: 0.73rem; color: #64748b; line-height: 1.4; }
+.lst-mock-item em { font-style: normal; font-size: 0.73rem; font-weight: 700; color: #4f46e5; margin-top: auto; }
+
+/* Slide 1 Humanizer Mock */
+.lst-mock-pills { display: flex; gap: 6px; margin-bottom: 10px; }
+.lst-mock-pills span { padding: 4px 10px; border-radius: 7px; font-size: 0.74rem; font-weight: 700; background: #f1f5f9; color: #475569; }
+.lst-mock-pills span.active { background: #4f46e5; color: #ffffff; }
+.lst-mock-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.lst-mock-pane { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; }
+.lst-mock-pane.success { background: #ecfdf5; border-color: #a7f3d0; }
+.lst-mock-pane small { font-weight: 700; font-size: 0.72rem; color: #475569; display: block; margin-bottom: 4px; }
+.lst-mock-pane.success small { color: #059669; }
+.lst-mock-pane p { margin: 0; font-size: 0.76rem; color: #1e293b; line-height: 1.45; }
+.lst-mock-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* Slide 2 Library Mock */
+.lst-mock-searchbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; font-size: 0.75rem;
+}
+.lst-mock-searchbar em { font-style: normal; background: #4f46e5; color: #fff; padding: 5px 10px; border-radius: 7px; font-weight: 700; }
+.lst-mock-ref-list { display: flex; flex-direction: column; gap: 8px; }
+.lst-mock-ref {
+    display: flex; align-items: flex-start; gap: 10px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px;
+}
+.lst-mock-ref strong { display: block; font-size: 0.8rem; color: #0f172a; }
+.lst-mock-ref small { font-size: 0.72rem; color: #64748b; }
+.tag-blue { background: #dbeafe; color: #1d4ed8; font-size: 0.66rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+.tag-emerald { background: #d1fae5; color: #047857; font-size: 0.66rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+
+/* Slide 3 PPT Mock */
+.lst-mock-ppt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.lst-mock-ppt-opt { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; font-size: 0.76rem; color: #334155; }
+.lst-mock-ppt-opt small { display: block; font-weight: 700; color: #4f46e5; margin-bottom: 4px; }
+.lst-mock-ppt-result { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mini-slide-card {
+    background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%); color: #ffffff; border-radius: 10px; padding: 12px;
+}
+.mini-slide-card span { display: inline-block; font-size: 0.65rem; font-weight: 700; background: rgba(255,255,255,0.16); padding: 2px 7px; border-radius: 999px; margin-bottom: 5px; }
+.mini-slide-card strong { display: block; font-size: 0.82rem; margin-bottom: 3px; }
+.mini-slide-card small { font-size: 0.7rem; color: #cbd5e1; }
+
+.lst-carousel-controls {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.lst-ctrl-btn {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.lst-ctrl-dots { display: flex; gap: 6px; }
+.lst-dot { width: 8px; height: 8px; border-radius: 999px; background: #cbd5e1; cursor: pointer; transition: all 0.2s ease; }
+.lst-dot.active { width: 22px; background: #4f46e5; }
+
+/* Sections & Tiles */
+.lst-section { padding: 56px 0; }
+.lst-section-alt { background: #ffffff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+.lst-sec-head { text-align: center; max-width: 640px; margin: 0 auto 32px; }
+.lst-sec-head h2 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); margin: 4px 0 8px; }
+.lst-sec-head p { color: #64748b; margin: 0; font-size: 0.94rem; }
+
+.lst-feat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+.lst-tile {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px 24px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+}
+.lst-tile:hover {
+    border-color: #4f46e5;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+.lst-tile-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+.lst-tile-ico.indigo { background: #eef2ff; color: #4f46e5; }
+.lst-tile-ico.purple { background: #f3e8ff; color: #7e22ce; }
+.lst-tile-ico.cyan { background: #ecfeff; color: #0e7490; }
+.lst-tile-ico.emerald { background: #ecfdf5; color: #059669; }
+.lst-tile h3 { font-size: 1.04rem; margin: 0 0 6px; color: #0f172a; }
+.lst-tile p { font-size: 0.86rem; color: #475569; line-height: 1.55; margin: 0 0 14px; }
+.lst-tile-link { font-size: 0.82rem; font-weight: 700; color: #4f46e5; margin-top: auto; }
+
+.lst-steps-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+.lst-step {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 22px 20px;
+    text-align: center;
+}
+.lst-step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #4f46e5;
+    border: 1.5px solid #c7d2fe;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+}
+.lst-step h4 { margin: 0 0 6px; font-size: 0.96rem; }
+.lst-step p { margin: 0; font-size: 0.84rem; color: #64748b; }
+
+.lst-footer {
+    padding: 24px 0;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+@media (max-width: 860px) {
+    .lst-nav-link { display: none; }
+    .lst-brand-pill { display: none; }
+    .lst-showcase-tabs { grid-template-columns: repeat(2, 1fr); }
+    .lst-mock-layout { grid-template-columns: 1fr; }
+    .lst-mock-side { display: none; }
+    .lst-mock-grid-3, .lst-mock-split, .lst-mock-ppt-grid, .lst-mock-ppt-result { grid-template-columns: 1fr; }
+    .lst-feat-grid, .lst-steps-row { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   Natural Cross-Fade Auto-Slider, Click-to-Next & Floating Hover Effect
+   ========================================================================== */
+.lst-carousel-controls {
+    display: none !important;
+}
+
+.lst-showcase-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.lst-tab {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    color: #64748b;
+    padding: 10px 12px 12px;
+    border-radius: 11px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+}
+
+.lst-tab:hover {
+    border-color: #a5b4fc;
+    color: #4f46e5;
+}
+
+.lst-tab.active {
+    background: #eef2ff;
+    border-color: #4f46e5;
+    color: #4f46e5;
+}
+
+.lst-tab-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, #4f46e5, #06b6d4);
+    transition: none;
+}
+
+.lst-tab.active .lst-tab-progress {
+    width: 100%;
+    transition: width 7.5s linear;
+}
+
+.lst-showcase-shell.is-paused .lst-tab.active .lst-tab-progress {
+    transition: none !important;
+}
+
+/* Efek Mengambang & Membesar Halus Saat Hover pada Bingkai Gambar/Pratinjau */
+.lst-browser-frame {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 14px 34px -12px rgba(15, 23, 42, 0.14);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.35s ease;
+    will-change: transform, box-shadow;
+}
+
+.lst-browser-frame:hover {
+    transform: translateY(-7px) scale(1.016);
+    border-color: #818cf8;
+    box-shadow: 0 28px 56px -14px rgba(79, 70, 229, 0.22),
+                0 10px 24px -8px rgba(15, 23, 42, 0.12);
+}
+
+.lst-slides-viewport {
+    position: relative;
+    overflow: hidden !important;
+    padding: 16px !important;
+    cursor: pointer;
+}
+
+.lst-slides-track {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    transform: none !important;
+}
+
+.lst-slide {
+    grid-area: 1 / 1;
+    display: block !important;
+    width: 100% !important;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.99);
+    pointer-events: none;
+    transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.85s ease;
+}
+
+.lst-slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    pointer-events: auto;
+    z-index: 2;
+}
+
+@media (max-width: 900px) {
+    .lst-showcase-tabs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .lst-mock-layout {
+        grid-template-columns: 1fr !important;
+    }
+    .lst-mock-side {
+        display: none !important;
+    }
+    .lst-mock-grid-3 {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .lst-slides-viewport {
+        padding: 10px !important;
+    }
+    .lst-mock-layout {
+        padding: 12px !important;
+    }
+    .lst-mock-split,
+    .lst-mock-ppt-grid,
+    .lst-mock-ppt-result {
+        grid-template-columns: 1fr !important;
+    }
+    .lst-tab {
+        font-size: 0.75rem;
+        padding: 8px 8px 10px;
+    }
+    .lst-url-bar {
+        display: none;
+    }
+    .lst-browser-frame:hover {
+        transform: translateY(-4px) scale(1.008);
+    }
+}
+
+
+/* ==========================================================================
+   Lazy Student Tools — Smooth Scroll-Reveal Animations (Landing Page Only)
+   ========================================================================== */
+.lst-landing.lst-reveal-ready .lst-reveal {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.lst-landing.lst-reveal-ready .lst-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.lst-landing.lst-reveal-ready .lst-reveal[data-reveal-delay="1"] { transition-delay: 0.08s; }
+.lst-landing.lst-reveal-ready .lst-reveal[data-reveal-delay="2"] { transition-delay: 0.16s; }
+.lst-landing.lst-reveal-ready .lst-reveal[data-reveal-delay="3"] { transition-delay: 0.24s; }
+.lst-landing.lst-reveal-ready .lst-reveal[data-reveal-delay="4"] { transition-delay: 0.32s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .lst-landing.lst-reveal-ready .lst-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================================================
+   Lazy Student Tools — Rich Layered Indigo-Slate Background (Same Brand Palette)
+   ========================================================================== */
+.lst-landing {
+    background-color: #e4e9f5 !important;
+    background-image:
+        radial-gradient(circle at 18% 8%, rgba(79, 70, 229, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 84% 22%, rgba(49, 46, 129, 0.14) 0%, transparent 45%),
+        linear-gradient(to right, rgba(79, 70, 229, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(79, 70, 229, 0.045) 1px, transparent 1px) !important;
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px !important;
+}
+
+.lst-hero {
+    position: relative;
+    background:
+        radial-gradient(ellipse 75% 55% at 50% 0%, rgba(49, 46, 129, 0.22) 0%, rgba(99, 102, 241, 0.10) 48%, transparent 80%),
+        linear-gradient(180deg, #dce3f4 0%, #e4e9f5 100%) !important;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.14);
+}
+
+.lst-pill-indigo {
+    background: rgba(255, 255, 255, 0.78) !important;
+    backdrop-filter: blur(6px);
+    border-color: rgba(99, 102, 241, 0.32) !important;
+    box-shadow: 0 2px 8px rgba(49, 46, 129, 0.08);
+}
+
+.lst-tab {
+    background: rgba(255, 255, 255, 0.86) !important;
+    backdrop-filter: blur(6px);
+    border-color: rgba(148, 163, 184, 0.45) !important;
+}
+
+.lst-tab.active {
+    background: #ffffff !important;
+    border-color: #4f46e5 !important;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.14);
+}
+
+.lst-section {
+    background:
+        radial-gradient(circle at 88% 30%, rgba(99, 102, 241, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 12% 75%, rgba(15, 23, 42, 0.06) 0%, transparent 45%) !important;
+}
+
+.lst-tile {
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(8px);
+    border-color: rgba(148, 163, 184, 0.4) !important;
+    box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.09) !important;
+}
+
+.lst-tile:hover {
+    background: #ffffff !important;
+    border-color: #4f46e5 !important;
+    box-shadow: 0 14px 28px -8px rgba(79, 70, 229, 0.2) !important;
+}
+
+.lst-section-alt {
+    background: linear-gradient(180deg, #d8e0f2 0%, #dfe6f5 100%) !important;
+    border-top: 1px solid rgba(99, 102, 241, 0.16) !important;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.16) !important;
+}
+
+.lst-step {
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(6px);
+    border-color: rgba(148, 163, 184, 0.4) !important;
+    box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.07);
+}
+
+.lst-footer {
+    background: #0f172a !important;
+    color: #cbd5e1 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+/* ==========================================================================
+   Lazy Student Tools — 60 FPS Hardware-Accelerated Compositor Optimization
+   ========================================================================== */
+.lst-landing {
+    background-attachment: scroll !important;
+    contain: layout style;
+}
+
+/* Hilangkan beban repaint Gaussian blur berlapis saat scroll */
+.lst-topbar,
+.lst-pill-indigo,
+.lst-tab,
+.lst-tile,
+.lst-step,
+.app-header {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.lst-topbar {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%) !important;
+}
+
+.lst-pill-indigo {
+    background: rgba(255, 255, 255, 0.94) !important;
+}
+
+.lst-tab {
+    background: rgba(255, 255, 255, 0.95) !important;
+}
+
+.lst-tile {
+    background: rgba(255, 255, 255, 0.97) !important;
+    contain: layout paint;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.2s ease !important;
+}
+
+.lst-tile:hover {
+    transform: translate3d(0, -3px, 0) !important;
+}
+
+.lst-step {
+    background: rgba(255, 255, 255, 0.96) !important;
+    contain: layout paint;
+}
+
+/* Optimasi Bingkai Pratinjau: hanya animasikan transform (GPU compositor) */
+.lst-browser-frame {
+    contain: layout paint;
+    will-change: auto !important;
+    box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.14) !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.25s ease !important;
+}
+
+.lst-browser-frame:hover {
+    transform: translate3d(0, -5px, 0) scale(1.012) !important;
+    box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.14) !important;
+}
+
+/* Transisi Cross-Fade ringan & hemat memori GPU */
+.lst-slide {
+    will-change: auto !important;
+    transition: opacity 0.45s ease, transform 0.45s ease !important;
+}
+
+.lst-landing.lst-reveal-ready .lst-reveal {
+    will-change: auto !important;
+    transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* ==========================================================================
+   Video Demo Showcase Split Layout & Nav Buttons
+   ========================================================================== */
+.lst-demo-slide-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.35fr);
+    gap: 22px;
+    align-items: center;
+    padding: 12px 10px;
+}
+
+.lst-demo-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+}
+
+.lst-demo-copy h3 {
+    margin: 0;
+    font-size: 1.28rem;
+    line-height: 1.3;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.lst-demo-copy p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #475569;
+}
+
+.lst-demo-bullets {
+    margin: 2px 0 4px;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.84rem;
+    color: #334155;
+}
+
+.lst-demo-cta {
+    margin-top: 4px;
+    background: #4f46e5;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.45);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lst-demo-cta:hover {
+    background: #4338ca;
+    transform: translateY(-1px);
+}
+
+.lst-demo-video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.16);
+}
+
+.lst-demo-video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.lst-slide-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.92);
+    color: #0f172a;
+    font-size: 0.9rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.lst-slide-nav-btn:hover {
+    background: #4f46e5;
+    color: #ffffff;
+    border-color: #4f46e5;
+}
+
+.lst-slide-nav-btn.prev { left: 10px; }
+.lst-slide-nav-btn.next { right: 10px; }
+
+@media (max-width: 1024px) {
+    .lst-showcase-tabs {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .lst-demo-slide-wrap {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 8px 4px;
+    }
+}
+
+@media (max-width: 640px) {
+    .lst-showcase-tabs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .lst-demo-copy h3 {
+        font-size: 1.08rem;
+    }
+    .lst-slide-nav-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 0.78rem;
+    }
+}
+
+

@@ -1,0 +1,342 @@
+/* ==========================================================================
+   Lazy Student Tools — Library Search Dynamic Source Filter Bar
+   ========================================================================== */
+.lst-src-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px -4px rgba(15, 23, 42, 0.05);
+    contain: layout style;
+}
+
+.lst-src-filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.lst-src-filter-title {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #475569;
+    margin-right: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lst-src-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.lst-src-pill:hover {
+    border-color: #818cf8;
+    background: #eef2ff;
+    color: #4f46e5;
+    transform: translate3d(0, -1px, 0);
+}
+
+.lst-src-pill.is-active {
+    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+    border-color: #4f46e5;
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.25);
+}
+
+.lst-src-pill .lst-src-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    background: rgba(15, 23, 42, 0.08);
+    color: inherit;
+}
+
+.lst-src-pill.is-active .lst-src-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+/* Warna aksen khusus untuk Repo UIN SATU agar mudah dikenali */
+.lst-src-pill[data-src-key="repo_uinsatu"]:not(.is-active) {
+    border-color: #a7f3d0;
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.lst-src-pill[data-src-key="repo_uinsatu"]:not(.is-active):hover {
+    border-color: #059669;
+    background: #d1fae5;
+}
+
+.lst-src-hidden { display: none !important; }
+
+
+/* ==========================================================================
+   Lazy Student Tools — Auto-Lock DocType Field (Hide Redundant Dropdown)
+   ========================================================================== */
+.lst-doctype-locked-hidden {
+    display: none !important;
+}
+
+.lst-doctype-locked-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    margin: 2px 0 10px;
+    border-radius: 10px;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    color: #3730a3;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.lst-doctype-locked-pill .lst-dt-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #4f46e5;
+    flex-shrink: 0;
+}
+
+.lst-doctype-locked-pill small {
+    font-weight: 600;
+    color: #6366f1;
+    margin-left: 2px;
+}
+
+
+/* ==========================================================================
+   Lazy Student Tools — Unified Project Search UI (Synced with Library Search)
+   ========================================================================== */
+#app-dashboard-shell [id*="search"] input[type="text"],
+#app-dashboard-shell [id*="search"] input[type="search"],
+#app-dashboard-shell [class*="search"] input[type="text"],
+#app-dashboard-shell [class*="search"] input[type="search"] {
+    height: 40px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #0f172a;
+    padding: 8px 13px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    box-sizing: border-box;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+#app-dashboard-shell [id*="search"] input[type="text"]:focus,
+#app-dashboard-shell [id*="search"] input[type="search"]:focus,
+#app-dashboard-shell [class*="search"] input[type="text"]:focus,
+#app-dashboard-shell [class*="search"] input[type="search"]:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3.5px rgba(79, 70, 229, 0.14);
+}
+
+/* Kartu hasil pencarian sumber di dalam proyek (Makalah/Skripsi/Jurnal) */
+.lst-unified-result-card {
+    background: #ffffff !important;
+    border: 1.5px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    padding: 15px 17px !important;
+    margin-bottom: 10px !important;
+    box-shadow: 0 3px 12px -5px rgba(15, 23, 42, 0.06) !important;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease !important;
+    contain: layout paint;
+}
+
+.lst-unified-result-card:hover {
+    border-color: #818cf8 !important;
+    transform: translate3d(0, -2px, 0) !important;
+}
+
+.lst-unified-result-card a {
+    color: #4f46e5;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.lst-unified-result-card a:hover {
+    text-decoration: underline;
+}
+
+.lst-unified-result-card input[type="checkbox"] {
+    accent-color: #4f46e5;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* Lencana asal sumber otomatis di pojok kartu bila belum ada */
+.lst-origin-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    background: #eef2ff;
+    color: #4338ca;
+    border: 1px solid #c7d2fe;
+    margin-right: 6px;
+    margin-bottom: 6px;
+    vertical-align: middle;
+}
+
+.lst-origin-chip[data-origin="repo_uinsatu"] {
+    background: #ecfdf5;
+    color: #065f46;
+    border-color: #a7f3d0;
+}
+
+.lst-origin-chip[data-origin="jdih_bpk"] {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #fde68a;
+}
+
+.lst-origin-chip[data-origin="zenodo"] {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+}
+
+.lst-src-hidden {
+    display: none !important;
+}
+
+
+/* ==========================================================================
+   Lazy Student Tools — Skripsi-Only Guard (Data & Transcript Features)
+   ========================================================================== */
+.lst-skripsi-only-hidden {
+    display: none !important;
+}
+
+
+/* ==========================================================================
+   Lazy Student Tools — Journal Multi-Author Form Panel
+   ========================================================================== */
+.lst-jauthors-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: #f8faff;
+    border: 1.5px solid #c7d2fe;
+    border-radius: 14px;
+}
+
+.lst-jauthors-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.lst-jauthors-head strong {
+    font-size: 0.84rem;
+    color: #312e81;
+}
+
+.lst-jauthors-head small {
+    display: block;
+    font-size: 0.74rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.lst-jauthor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.lst-jauthor-extra-row {
+    margin-top: 10px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+}
+
+.lst-jauthor-extra-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #4f46e5;
+}
+
+.lst-jauthor-extra-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.lst-jauthor-add-btn {
+    padding: 6px 12px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 1px solid #818cf8;
+    background: #eef2ff;
+    color: #4f46e5;
+    cursor: pointer;
+}
+
+.lst-jauthor-add-btn:hover {
+    background: #4f46e5;
+    color: #ffffff;
+}
+
+.lst-jauthor-del-btn {
+    padding: 3px 9px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 7px;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #dc2626;
+    cursor: pointer;
+}
+
+@media (max-width: 720px) {
+    .lst-jauthor-grid,
+    .lst-jauthor-extra-grid {
+        grid-template-columns: 1fr;
+    }
+}

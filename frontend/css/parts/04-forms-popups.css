@@ -1,0 +1,761 @@
+/* ==========================================================================
+   Lazy Student Tools — Modern Upload Dropzone, Custom Select & Year/Date UI
+   ========================================================================== */
+#app-dashboard-shell select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px 16px;
+    padding-right: 38px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #0f172a;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+#app-dashboard-shell select:hover {
+    border-color: #818cf8;
+    background-color: #fafaff;
+}
+
+#app-dashboard-shell select:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3.5px rgba(79, 70, 229, 0.14);
+    background-color: #ffffff;
+}
+
+/* Input Tahun & Tanggal Modern */
+#app-dashboard-shell input[type="number"],
+#app-dashboard-shell input[type="date"],
+#app-dashboard-shell input[type="datetime-local"] {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #0f172a;
+    font-weight: 600;
+    padding: 9px 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#app-dashboard-shell input[type="number"]:hover,
+#app-dashboard-shell input[type="date"]:hover {
+    border-color: #818cf8;
+}
+
+#app-dashboard-shell input[type="number"]:focus,
+#app-dashboard-shell input[type="date"]:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3.5px rgba(79, 70, 229, 0.14);
+}
+
+/* Modern Interactive File Dropzone Card */
+.lst-upload-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1.5px dashed #a5b4fc;
+    background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    contain: layout paint;
+}
+
+.lst-upload-card:hover,
+.lst-upload-card.is-dragover {
+    border-style: solid;
+    border-color: #4f46e5;
+    background: #eef2ff;
+    transform: translate3d(0, -1px, 0);
+}
+
+.lst-upload-card.has-file {
+    border-style: solid;
+    border-color: #10b981;
+    background: #f0fdf4;
+}
+
+.lst-upload-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+}
+
+.lst-upload-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #eef2ff;
+    color: #4f46e5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.lst-upload-card.has-file .lst-upload-badge {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.lst-upload-meta {
+    min-width: 0;
+    flex: 1;
+}
+
+.lst-upload-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lst-upload-sub {
+    font-size: 0.76rem;
+    color: #64748b;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lst-upload-cta {
+    flex-shrink: 0;
+    background: #4f46e5;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 9px;
+    white-space: nowrap;
+}
+
+.lst-upload-card.has-file .lst-upload-cta {
+    background: #059669;
+}
+
+/* Quick Year Preset Chips di dekat input tahun */
+.lst-year-presets {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+}
+
+.lst-year-chip {
+    padding: 2px 8px !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.lst-year-chip:hover,
+.lst-year-chip.is-selected {
+    background: #eef2ff !important;
+    color: #4f46e5 !important;
+    border-color: #818cf8 !important;
+}
+
+@media (max-width: 640px) {
+    .lst-upload-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+    }
+    .lst-upload-cta {
+        text-align: center;
+    }
+}
+
+
+/* ==========================================================================
+   Lazy Student Tools — Unified Dashboard Theme, Non-Native Popups & Cards
+   ========================================================================== */
+:root {
+    --lst-indigo: #4f46e5;
+    --lst-indigo-hover: #4338ca;
+    --lst-indigo-soft: #eef2ff;
+    --lst-indigo-border: #c7d2fe;
+    --lst-surface: #ffffff;
+    --lst-bg: #f4f6fb;
+    --lst-border: #e2e8f0;
+    --lst-text: #0f172a;
+    --lst-muted: #64748b;
+    --lst-success: #059669;
+    --lst-success-soft: #ecfdf5;
+}
+
+#app-dashboard-shell {
+    background-color: var(--lst-bg);
+    color: var(--lst-text);
+}
+
+/* --- 1. Penyelarasan Sidebar Navigasi --- */
+#app-dashboard-shell .feature-sidebar,
+#app-dashboard-shell aside[class*="sidebar"] {
+    background: var(--lst-surface);
+    border-right: 1px solid var(--lst-border);
+}
+
+#app-dashboard-shell .feature-nav-btn {
+    position: relative;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+    contain: layout style;
+}
+
+#app-dashboard-shell .feature-nav-btn:hover {
+    background-color: #f8faff;
+    border-color: #dbe4ff;
+    transform: translate3d(2px, 0, 0);
+}
+
+#app-dashboard-shell .feature-nav-btn.active {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    border-color: var(--lst-indigo-border);
+    color: var(--lst-indigo);
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.10);
+}
+
+#app-dashboard-shell .feature-nav-btn.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--lst-indigo);
+}
+
+#app-dashboard-shell .feature-nav-btn.active .fn-icon {
+    background: var(--lst-indigo);
+    color: #ffffff;
+    border-radius: 9px;
+}
+
+/* --- 2. Penyelarasan Kartu Proyek & Panel Konten --- */
+#app-dashboard-shell .card {
+    background: var(--lst-surface);
+    border: 1.5px solid var(--lst-border);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.06);
+}
+
+#app-dashboard-shell .project-card,
+#app-dashboard-shell [class*="project-item"],
+#app-dashboard-shell .doc-type-card {
+    background: var(--lst-surface);
+    border: 1.5px solid var(--lst-border);
+    border-radius: 15px;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
+    contain: layout paint;
+}
+
+#app-dashboard-shell .project-card:hover,
+#app-dashboard-shell [class*="project-item"]:hover,
+#app-dashboard-shell .doc-type-card:hover {
+    border-color: #818cf8;
+    transform: translate3d(0, -3px, 0);
+}
+
+#app-dashboard-shell .badge {
+    background: var(--lst-indigo-soft);
+    color: var(--lst-indigo);
+    border: 1px solid var(--lst-indigo-border);
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+#app-dashboard-shell .btn-primary {
+    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+#app-dashboard-shell .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+    transform: translate3d(0, -1px, 0);
+}
+
+/* Modal / Dialog non-native di dalam dasbor */
+#app-dashboard-shell .modal-content,
+#app-dashboard-shell .modal-box,
+#app-dashboard-shell .modal-dialog {
+    background: var(--lst-surface);
+    border: 1.5px solid var(--lst-border);
+    border-radius: 18px;
+    box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.22);
+}
+
+/* --- 3. Custom Non-Native Dropdown Pop-up --- */
+.lst-select-wrap {
+    position: relative;
+    width: 100%;
+    font-family: inherit;
+}
+
+.lst-select-trigger {
+    width: 100%;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 13px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    color: var(--lst-text);
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.lst-select-trigger:hover {
+    border-color: #818cf8;
+    background: #fafaff;
+}
+
+.lst-select-wrap.is-open .lst-select-trigger,
+.lst-select-trigger:focus-visible {
+    outline: none;
+    border-color: var(--lst-indigo);
+    box-shadow: 0 0 0 3.5px rgba(79, 70, 229, 0.14);
+}
+
+.lst-select-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+}
+
+.lst-select-chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--lst-indigo);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.lst-select-wrap.is-open .lst-select-chevron {
+    transform: rotate(180deg);
+}
+
+.lst-select-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 1600;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 13px;
+    padding: 6px;
+    max-height: 250px;
+    overflow-y: auto;
+    box-shadow: 0 16px 34px -10px rgba(15, 23, 42, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, -6px, 0);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+}
+
+.lst-select-wrap.lst-open-up .lst-select-menu {
+    top: auto;
+    bottom: calc(100% + 6px);
+    transform: translate3d(0, 6px, 0);
+}
+
+.lst-select-wrap.is-open .lst-select-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0);
+}
+
+.lst-select-opt {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #334155;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.lst-select-opt:hover,
+.lst-select-opt:focus-visible {
+    outline: none;
+    background: #f1f5f9;
+    color: var(--lst-text);
+}
+
+.lst-select-opt.is-selected {
+    background: var(--lst-indigo-soft);
+    color: var(--lst-indigo);
+}
+
+.lst-select-check {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--lst-indigo);
+    opacity: 0;
+}
+
+.lst-select-opt.is-selected .lst-select-check {
+    opacity: 1;
+}
+
+/* --- 4. Pemilih Tanggal & Kalender Tahun Kustom Non-Native --- */
+.lst-date-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.lst-date-trigger {
+    width: 100%;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 13px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    color: var(--lst-text);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.16s ease;
+}
+
+.lst-date-trigger:hover {
+    border-color: #818cf8;
+}
+
+.lst-year-pop-btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--lst-indigo-border);
+    background: var(--lst-indigo-soft);
+    color: var(--lst-indigo);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+
+.lst-year-pop-btn:hover {
+    background: var(--lst-indigo);
+    color: #ffffff;
+}
+
+.lst-cal-popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 1650;
+    width: 280px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 15px;
+    padding: 12px;
+    box-shadow: 0 18px 38px -10px rgba(15, 23, 42, 0.20);
+    display: none;
+}
+
+.lst-cal-popover.is-open {
+    display: block;
+}
+
+.lst-cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.lst-cal-title {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--lst-text);
+}
+
+.lst-cal-nav {
+    width: 28px;
+    height: 28px;
+    min-height: 0 !important;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #334155;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.lst-cal-nav:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.lst-cal-nav:hover {
+    border-color: #818cf8;
+    color: var(--lst-indigo);
+}
+
+.lst-cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    margin-bottom: 6px;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--lst-muted);
+}
+
+.lst-cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+}
+
+.lst-cal-day {
+    height: 32px;
+    min-height: 0 !important;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #1e293b;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lst-cal-day:hover {
+    background: var(--lst-indigo-soft);
+    color: var(--lst-indigo);
+}
+
+.lst-cal-day.is-today {
+    border: 1.5px solid #818cf8;
+}
+
+.lst-cal-day.is-selected {
+    background: var(--lst-indigo);
+    color: #ffffff;
+}
+
+.lst-cal-years {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.lst-cal-year-btn {
+    min-height: 0 !important;
+    padding: 7px 4px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.lst-cal-year-btn:hover {
+    border-color: #818cf8;
+    background: var(--lst-indigo-soft);
+    color: var(--lst-indigo);
+}
+
+.lst-cal-year-btn.is-selected {
+    background: var(--lst-indigo);
+    border-color: var(--lst-indigo);
+    color: #ffffff;
+}
+
+.lst-cal-foot {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.lst-cal-foot button {
+    border: none;
+    background: var(--lst-indigo-soft);
+    color: var(--lst-indigo);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+
+/* ==========================================================================
+   Lazy Student Tools — Fix Library Year/Date Picker Alignment & Overlap
+   ========================================================================== */
+/* Sembunyikan chip preset lama di luar input agar baris form tidak bergeser */
+.lst-year-presets {
+    display: none !important;
+}
+
+/* Pastikan kartu tidak memotong pop-up dropdown/kalender */
+#app-dashboard-shell .card {
+    overflow: visible !important;
+}
+
+.lst-date-wrap {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+/* Hilangkan spinner bawaan browser & margin agar ikon kalender presisi di tengah */
+.lst-date-wrap input[type="number"] {
+    width: 100% !important;
+    height: 42px !important;
+    margin: 0 !important;
+    padding: 8px 38px 8px 12px !important;
+    box-sizing: border-box !important;
+    -moz-appearance: textfield !important;
+    appearance: textfield !important;
+}
+
+.lst-date-wrap input[type="number"]::-webkit-outer-spin-button,
+.lst-date-wrap input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+}
+
+.lst-year-pop-btn {
+    position: absolute !important;
+    right: 6px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 28px !important;
+    height: 28px !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    z-index: 2 !important;
+}
+
+/* Auto-flip posisi pop-up agar tidak terpotong di sisi kanan atau bawah */
+.lst-cal-popover {
+    width: 276px !important;
+    max-width: calc(100vw - 24px) !important;
+    box-sizing: border-box !important;
+}
+
+.lst-cal-popover.lst-pop-right {
+    left: auto !important;
+    right: 0 !important;
+}
+
+.lst-cal-popover.lst-pop-up {
+    top: auto !important;
+    bottom: calc(100% + 6px) !important;
+}
+
+.lst-cal-quick-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+    flex-wrap: wrap;
+}
+
+.lst-cal-quick-row span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+    margin-right: 2px;
+}
+
+.lst-cal-quick-btn {
+    min-height: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #c7d2fe !important;
+    background: #eef2ff !important;
+    color: #4f46e5 !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    padding: 3px 8px !important;
+    border-radius: 999px !important;
+    cursor: pointer !important;
+}
+
+.lst-cal-quick-btn:hover {
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+}
+
+

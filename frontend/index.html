@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JurnalKu Lokal &mdash; Penulisan Artikel Jurnal Ilmiah</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261214">
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=20261214">
+    <link rel="shortcut icon" href="/favicon.ico?v=20261214">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261214">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('lst_theme');
+                if (t !== 'dark' && t !== 'light') {
+                    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="/css/parts/01-base-workspace.css?v=2026121401">
+    <link rel="stylesheet" href="/css/parts/02-sidebar-modals.css?v=2026121401">
+    <link rel="stylesheet" href="/css/parts/04-forms-popups.css?v=2026121401">
+    <link rel="stylesheet" href="/css/parts/05-search-filters-forms.css?v=2026121401">
+    <link rel="stylesheet" href="/css/parts/06-ui-polish.css?v=2026121401">
+    <link rel="stylesheet" href="/css/parts/07-dark-theme.css?v=2026121401">
+
+    <style id="unified-theme-override">
+        :root {
+            --ui-bg: #f1f5f9;
+            --ui-surface: #ffffff;
+            --ui-border: #e2e8f0;
+            --ui-border-strong: #cbd5e1;
+            --ui-text: #0f172a;
+            --ui-primary: #4f46e5;
+            --ui-primary-hover: #4338ca;
+            --ui-primary-soft: #eef2ff;
+            --ui-success: #059669;
+            --ui-danger: #dc2626;
+            --ui-danger-soft: #fef2f2;
+        }
+        body {
+            background-color: var(--ui-bg) !important;
+            color: var(--ui-text) !important;
+        }
+        #app-dashboard-shell .card {
+            background: var(--ui-surface) !important;
+            border: 1px solid var(--ui-border) !important;
+            border-radius: 12px !important;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+        }
+        #app-dashboard-shell button:not(.sb-filter-btn):not(.lst-theme-toggle):not(.proj-step-btn):not(.proj-del-btn):not(.lst-year-pop-btn):not(.lst-cal-nav):not(.lst-cal-year-btn):not(.lst-cal-quick-btn):not(.lst-cal-day):not(.lst-cal-foot-btn):not(.lst-date-trigger):not(.lst-select-trigger):not(.lst-select-opt),
+        .project-sidebar button:not(.sb-filter-btn) {
+            min-height: 38px !important;
+            padding: 8px 15px !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            border-radius: 8px !important;
+            line-height: 1.25 !important;
+        }
+        #app-dashboard-shell .btn-primary {
+            color: #ffffff !important;
+            border-color: transparent !important;
+        }
+        #btn-edit-project-meta,
+        #btn-toggle-rq-panel,
+        #btn-add-custom-section,
+        #btn-humanize-draft,
+        #btn-ai-judge-draft,
+        #btn-toggle-version-history {
+            background: #ffffff !important;
+            color: #1e293b !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        #btn-edit-project-meta:hover,
+        #btn-toggle-rq-panel:hover,
+        #btn-add-custom-section:hover,
+        #btn-humanize-draft:hover,
+        #btn-ai-judge-draft:hover,
+        #btn-toggle-version-history:hover {
+            background: #eef2ff !important;
+            color: #4f46e5 !important;
+            border-color: #c7d2fe !important;
+        }
+        #btn-reset-outline,
+        #btn-rewrite-section {
+            background: #fef2f2 !important;
+            color: #dc2626 !important;
+            border: 1px solid #fecaca !important;
+        }
+        #btn-reset-outline:hover,
+        #btn-rewrite-section:hover {
+            background: #dc2626 !important;
+            color: #ffffff !important;
+        }
+        #draft-editor-card > div:has(#btn-save-draft-edit) {
+            display: grid !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 10px !important;
+        }
+        #draft-editor-card > div:has(#btn-save-draft-edit) > button {
+            width: 100% !important;
+            margin: 0 !important;
+        }
+        #app-dashboard-shell input[type="text"],
+        #app-dashboard-shell input[type="number"],
+        #app-dashboard-shell input[type="search"],
+        #app-dashboard-shell input[type="password"],
+        #app-dashboard-shell select {
+            height: 40px !important;
+            border-radius: 8px !important;
+            border: 1px solid #cbd5e1 !important;
+            font-size: 13.5px !important;
+        }
+        .api-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(245, 158, 11, 0.2);
+            color: #fde68a;
+            border: 1px solid rgba(251, 191, 36, 0.4);
+        }
+        .api-status-pill.is-ok {
+            background: rgba(16, 185, 129, 0.22);
+            color: #6ee7b7;
+            border-color: rgba(52, 211, 153, 0.45);
+        }
+    </style>
+</head>
+<body>
+<div id="app-dashboard-shell" style="display:block;">
+    <header class="app-header">
+        <div class="app-header-inner">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <h1 id="header-brand-home" style="cursor:pointer; display:inline-flex; align-items:center; gap:9px; margin:0;" title="Kembali ke Beranda Jurnal">
+                    <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+                        <defs>
+                            <linearGradient id="jlLogoGrad" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#059669"/>
+                                <stop offset="0.55" stop-color="#4F46E5"/>
+                                <stop offset="1" stop-color="#06B6D4"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="40" height="40" rx="11" fill="url(#jlLogoGrad)"/>
+                        <path d="M11 11H25L29 15V29H11V11Z" stroke="white" stroke-width="2.1" stroke-linejoin="round"/>
+                        <path d="M15 18H25M15 22H25M15 26H21" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span style="display:inline-flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
+                        <span>JurnalKu <span style="color:#6ee7b7;">Lokal</span></span>
+                        <span style="font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px; background:rgba(255,255,255,0.14); color:#e2e8f0; letter-spacing:0.4px;">JURNAL ONLY &bull; LOKAL</span>
+                    </span>
+                </h1>
+                <div class="header-nav-group" style="display:inline-flex; align-items:center; gap:6px; margin-left:4px;">
+                    <button id="btn-header-back" type="button" title="Kembali (Back)" style="background:rgba(255,255,255,0.1); color:#fff; border:1px solid rgba(255,255,255,0.18); padding:5px 10px; border-radius:7px; font-size:12.5px; font-weight:600; cursor:pointer;">&#8592; Back</button>
+                    <button id="btn-header-redo" type="button" title="Maju (Redo)" disabled style="background:rgba(255,255,255,0.07); color:#fff; border:1px solid rgba(255,255,255,0.14); padding:5px 10px; border-radius:7px; font-size:12.5px; font-weight:600; cursor:pointer;">Redo &#8594;</button>
+                </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-left:auto;">
+                <button id="btn-topbar-open-sidebar" type="button" style="background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.22); padding:6px 12px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer;">
+                    &#9776; Arsip Jurnal
+                </button>
+                <button id="btn-open-zotero-settings" type="button" style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.25); padding:6px 12px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer;" title="Hubungkan Akun Zotero Web (Footnote &amp; Bibliography Editable)">
+                    <span>Zotero</span>
+                    <span id="zotero-status-pill" class="api-status-pill">Off</span>
+                </button>
+                <button id="btn-open-api-settings" type="button" style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.25); padding:6px 12px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer;">
+                    <span>&#9881; Pengaturan API</span>
+                    <span id="api-status-pill" class="api-status-pill">Atur API</span>
+                </button>
+                <button type="button" class="lst-theme-toggle" aria-label="Ganti Tema Gelap/Terang" aria-pressed="false" title="Ganti Tema">
+                    <span class="lst-theme-thumb">
+                        <svg class="lst-theme-ico-sun" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+                        <svg class="lst-theme-ico-moon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Project Context Bar -->
+    <div id="header-project-controls" class="project-context-bar" style="display:none;">
+        <div class="project-context-inner">
+            <div class="proj-ctx-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; color:#4f46e5;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span id="nav-active-project-label"></span>
+            </div>
+            <div class="proj-stepper" role="tablist" aria-label="Tahap Penulisan Jurnal">
+                <button id="btn-nav-search" type="button" class="proj-step-btn" role="tab">1. Referensi</button>
+                <button id="btn-nav-outline" type="button" class="proj-step-btn is-active" role="tab">2. Kerangka &amp; Tulis</button>
+            </div>
+            <div class="proj-ctx-right">
+                <button id="btn-nav-delete-project" type="button" class="proj-del-btn" title="Hapus Proyek Ini">Hapus Proyek</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Modal Arsip Proyek Jurnal -->
+    <div id="skripsiku-sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="skripsiku-sidebar" class="project-sidebar" aria-label="Daftar Proyek Jurnal Tersimpan">
+        <div class="sidebar-header">
+            <div>
+                <h3 style="margin:0; font-size:1.05rem;">Arsip Proyek Jurnal</h3>
+                <p style="margin:2px 0 0; font-size:0.78rem; color:#64748b;">Status pengerjaan &amp; tanggal pembuatan</p>
+            </div>
+            <button id="btn-close-sidebar" type="button" title="Tutup" style="padding:5px 10px; font-size:13px;">&#10005;</button>
+        </div>
+        <div class="sidebar-toolbar">
+            <input id="sidebar-search-input" type="search" placeholder="Cari judul atau #ID jurnal..." style="font-size:0.84rem; padding:8px 11px;">
+            <div class="sidebar-filter-tabs">
+                <button type="button" class="sb-filter-btn active" data-filter="all">Semua</button>
+                <button type="button" class="sb-filter-btn" data-filter="done">Selesai</button>
+                <button type="button" class="sb-filter-btn" data-filter="progress">Belum Selesai</button>
+            </div>
+            <div id="sb-bulk-bar" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:4px; border-top:1px dashed #e2e8f0;">
+                <label style="display:inline-flex; align-items:center; gap:7px; margin:0; cursor:pointer; font-size:0.8rem; color:#475569;">
+                    <input type="checkbox" id="sb-select-all-checkbox" style="width:15px; height:15px; accent-color:#4f46e5; cursor:pointer;">
+                    <span>Pilih Semua (<span id="sb-selected-count">0</span>)</span>
+                </label>
+                <button type="button" id="btn-sb-delete-selected" class="btn-danger" disabled style="padding:5px 10px; font-size:0.76rem;">Hapus Terpilih</button>
+            </div>
+        </div>
+        <div id="sidebar-project-list" class="sidebar-list"></div>
+        <div class="sidebar-footer">
+            <button id="btn-sidebar-new-project" type="button" class="btn-primary" style="width:100%;">+ Buat Jurnal Baru</button>
+        </div>
+    </aside>
+
+    <main class="app-main" style="max-width:1120px; margin:0 auto; padding:22px 18px 64px;"></main>
+</div>
+
+<script type="module" src="/js/app.js?v=2026121401"></script>
+</body>
+</html>

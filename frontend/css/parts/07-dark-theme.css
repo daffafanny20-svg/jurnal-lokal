@@ -1,0 +1,1444 @@
+/* ==========================================================================
+   Lazy Student Tools — Dark / Light Mode & 60fps GPU Theme Switcher
+   ========================================================================== */
+
+/* --- 1. View Transitions API (60fps GPU Compositor Radial Reveal) --- */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    z-index: 9999;
+}
+
+/* Fallback GPU Ripple untuk browser tanpa View Transitions API */
+.lst-theme-ripple {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate3d(0, 0, 0) scale(0);
+    will-change: transform, opacity;
+}
+
+/* --- 2. Compact 60fps Pill Toggle Switch --- */
+.lst-theme-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    width: 52px !important;
+    height: 28px !important;
+    min-height: 0 !important;
+    padding: 3px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    background: rgba(15, 23, 42, 0.35) !important;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.lst-theme-toggle:hover,
+.lst-theme-toggle:active {
+    border-color: #a5b4fc !important;
+    transform: none !important;
+}
+
+.lst-theme-thumb {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #f59e0b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, color 0.22s ease;
+    will-change: transform;
+}
+
+.lst-theme-ico-sun,
+.lst-theme-ico-moon {
+    position: absolute;
+    transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+}
+
+.lst-theme-ico-sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.lst-theme-ico-moon {
+    opacity: 0;
+    transform: rotate(-45deg) scale(0.65);
+}
+
+html[data-theme="dark"] .lst-theme-toggle {
+    background: rgba(99, 102, 241, 0.28) !important;
+    border-color: rgba(165, 180, 252, 0.5) !important;
+}
+
+html[data-theme="dark"] .lst-theme-thumb {
+    transform: translate3d(24px, 0, 0);
+    background: #1e1b4b;
+    color: #fde047;
+}
+
+html[data-theme="dark"] .lst-theme-ico-sun {
+    opacity: 0;
+    transform: rotate(45deg) scale(0.65);
+}
+
+html[data-theme="dark"] .lst-theme-ico-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+/* --- 3. Dark Mode Design Tokens --- */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --ui-bg: #0b1120;
+    --ui-surface: #0f172a;
+    --ui-border: #1e293b;
+    --ui-border-strong: #334155;
+    --ui-text: #f1f5f9;
+    --ui-primary: #6366f1;
+    --ui-primary-hover: #818cf8;
+    --ui-primary-soft: rgba(99, 102, 241, 0.16);
+    --bg-app: #0b1120;
+    --bg-surface: #0f172a;
+    --bg-subtle: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border-light: #1e293b;
+    --lst-bg: #0b1120;
+    --lst-surface: #0f172a;
+    --lst-border: #1e293b;
+    --lst-text: #f1f5f9;
+    --lst-muted: #94a3b8;
+    --lst-indigo: #818cf8;
+    --lst-indigo-soft: rgba(99, 102, 241, 0.16);
+    --lst-indigo-border: rgba(129, 140, 248, 0.38);
+}
+
+html[data-theme="dark"] body {
+    background-color: #0b1120 !important;
+    color: #e2e8f0 !important;
+}
+
+/* --- 4. Dashboard Workspace Core Surfaces, Editor & Typography --- */
+html[data-theme="dark"] #app-dashboard-shell {
+    background-color: #0b1120 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] #skripsiku-top-navbar {
+    background: rgba(15, 23, 42, 0.92) !important;
+    border-bottom-color: #1e293b !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .lst-acct-menu {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    box-shadow: 0 18px 40px -10px rgba(2, 6, 23, 0.75) !important;
+}
+
+html[data-theme="dark"] .lst-acct-item {
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .lst-acct-item:hover {
+    background: #1e293b !important;
+}
+
+html[data-theme="dark"] .lst-acct-item--upgrade {
+    background: rgba(245, 158, 11, 0.18) !important;
+    color: #fcd34d !important;
+}
+
+html[data-theme="dark"] .lst-acct-item--admin {
+    background: rgba(16, 185, 129, 0.18) !important;
+    color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"] .lst-acct-item--danger {
+    color: #fca5a5 !important;
+}
+
+html[data-theme="dark"] .lst-acct-item--danger:hover {
+    background: rgba(239, 68, 68, 0.18) !important;
+}
+
+html[data-theme="dark"] .lst-acct-divider {
+    background: #1e293b !important;
+}
+
+html[data-theme="dark"] .project-context-bar {
+    background: rgba(15, 23, 42, 0.94) !important;
+    border-bottom-color: #1e293b !important;
+    box-shadow: 0 4px 14px rgba(2, 6, 23, 0.45) !important;
+}
+
+html[data-theme="dark"] #nav-active-project-label {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .proj-stepper {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .proj-step-btn {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .proj-step-btn:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .proj-step-btn.is-active {
+    background: #6366f1 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .proj-del-btn {
+    background: rgba(239, 68, 68, 0.16) !important;
+    border-color: rgba(248, 113, 113, 0.4) !important;
+    color: #fca5a5 !important;
+}
+
+html[data-theme="dark"] .proj-del-btn:hover {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    border-color: #dc2626 !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell .card,
+html[data-theme="dark"] #app-dashboard-shell .kpi-card,
+html[data-theme="dark"] #app-dashboard-shell .home-mode-card,
+html[data-theme="dark"] #app-dashboard-shell .lib-result-card {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+    box-shadow: 0 4px 16px rgba(2, 6, 23, 0.45) !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell .home-mode-card:hover,
+html[data-theme="dark"] #app-dashboard-shell .lib-result-card:hover {
+    background: #162036 !important;
+    border-color: #6366f1 !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell .home-mode-card h3,
+html[data-theme="dark"] #app-dashboard-shell .home-mode-card strong,
+html[data-theme="dark"] #app-dashboard-shell .lib-result-card h3,
+html[data-theme="dark"] #app-dashboard-shell .lib-result-card h4,
+html[data-theme="dark"] #app-dashboard-shell h1,
+html[data-theme="dark"] #app-dashboard-shell h2,
+html[data-theme="dark"] #app-dashboard-shell h3,
+html[data-theme="dark"] #app-dashboard-shell h4,
+html[data-theme="dark"] #app-dashboard-shell label {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell .home-mode-card p,
+html[data-theme="dark"] #app-dashboard-shell .home-mode-card small,
+html[data-theme="dark"] #app-dashboard-shell .lib-result-card p {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell a:not(.btn-primary):not(.lst-btn-primary):not(#btn-dash-admin) {
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] #app-dashboard-shell hr {
+    border-color: #1e293b !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell code,
+html[data-theme="dark"] #app-dashboard-shell pre {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell blockquote {
+    background: #111c33 !important;
+    border-left-color: #6366f1 !important;
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell table {
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell thead,
+html[data-theme="dark"] #app-dashboard-shell th {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell td {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+    border-color: #1e293b !important;
+}
+
+html[data-theme="dark"] .chapter-editor,
+html[data-theme="dark"] .editor-textarea,
+html[data-theme="dark"] #chapter-content-editor {
+    background: #111c33 !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+/* Sidebar Arsip & Modals */
+html[data-theme="dark"] #app-dashboard-shell .feature-sidebar,
+html[data-theme="dark"] #app-dashboard-shell aside[class*="sidebar"],
+html[data-theme="dark"] .project-sidebar,
+html[data-theme="dark"] .modal-card,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] [id*="modal"] > div,
+html[data-theme="dark"] [class*="modal"] > div {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .sidebar-header,
+html[data-theme="dark"] .sidebar-toolbar,
+html[data-theme="dark"] .sidebar-footer {
+    background: #0f172a !important;
+    border-color: #1e293b !important;
+}
+
+html[data-theme="dark"] .sidebar-header h3,
+html[data-theme="dark"] [id*="modal"] h2,
+html[data-theme="dark"] [id*="modal"] h3,
+html[data-theme="dark"] [id*="modal"] label {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .sidebar-header p,
+html[data-theme="dark"] .project-sidebar #sb-bulk-bar label {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .project-sidebar #sb-bulk-bar {
+    border-top-color: #334155 !important;
+}
+
+html[data-theme="dark"] #btn-close-sidebar {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .sidebar-list {
+    background: #0b1120 !important;
+}
+
+html[data-theme="dark"] .sb-project-item {
+    background: #111c33 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .sb-project-item:hover {
+    background: #16223d !important;
+    border-color: #6366f1 !important;
+}
+
+html[data-theme="dark"] .sb-project-item.is-current {
+    background: rgba(99, 102, 241, 0.18) !important;
+    border-color: #6366f1 !important;
+}
+
+html[data-theme="dark"] .sb-doc-pill {
+    background: rgba(99, 102, 241, 0.22) !important;
+    color: #c7d2fe !important;
+}
+
+html[data-theme="dark"] .sb-status-pill.done {
+    background: rgba(16, 185, 129, 0.18) !important;
+    color: #6ee7b7 !important;
+    border-color: rgba(52, 211, 153, 0.4) !important;
+}
+
+html[data-theme="dark"] .sb-status-pill.progress {
+    background: rgba(245, 158, 11, 0.18) !important;
+    color: #fcd34d !important;
+    border-color: rgba(251, 191, 36, 0.4) !important;
+}
+
+html[data-theme="dark"] .sb-item-title {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .sb-item-meta {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .home-hero-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%) !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell .feature-nav-btn {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] #app-dashboard-shell .feature-nav-btn .fn-icon {
+    background: #1e293b !important;
+    color: #a5b4fc !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell .feature-nav-btn:hover {
+    background-color: #1e293b;
+    border-color: #334155;
+}
+
+html[data-theme="dark"] #app-dashboard-shell .feature-nav-btn.active {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.24) 0%, rgba(79, 70, 229, 0.16) 100%);
+    border-color: rgba(129, 140, 248, 0.5);
+    color: #c7d2fe;
+}
+
+html[data-theme="dark"] #app-dashboard-shell .feature-nav-btn.active .fn-icon {
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell .feature-nav-btn small {
+    color: #94a3b8;
+}
+
+/* Tabs & Category Pills */
+html[data-theme="dark"] .lib-cat-btn,
+html[data-theme="dark"] .hm-mode-tab,
+html[data-theme="dark"] .sb-filter-btn,
+html[data-theme="dark"] .tab-btn,
+html[data-theme="dark"] .ri-tab-btn,
+html[data-theme="dark"] .ppt-writing-btn,
+html[data-theme="dark"] .asg-mode-btn {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .lib-cat-btn.active,
+html[data-theme="dark"] .hm-mode-tab.active,
+html[data-theme="dark"] .sb-filter-btn.active,
+html[data-theme="dark"] .tab-btn.active,
+html[data-theme="dark"] .ri-tab-btn.active,
+html[data-theme="dark"] .ppt-writing-btn.active,
+html[data-theme="dark"] .asg-mode-btn.active {
+    background: #4f46e5 !important;
+    border-color: #6366f1 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .badge,
+html[data-theme="dark"] .lst-doctype-locked-pill,
+html[data-theme="dark"] .asg-quota-pill {
+    background: rgba(99, 102, 241, 0.22) !important;
+    color: #c7d2fe !important;
+    border-color: rgba(129, 140, 248, 0.4) !important;
+}
+
+/* Origin Chips, Journal Authors & Filter Bars */
+html[data-theme="dark"] .lst-origin-chip {
+    background: rgba(99, 102, 241, 0.2) !important;
+    color: #c7d2fe !important;
+    border-color: rgba(129, 140, 248, 0.35) !important;
+}
+
+html[data-theme="dark"] .lst-origin-chip[data-origin="repo_uinsatu"],
+html[data-theme="dark"] .lst-src-pill[data-src-key="repo_uinsatu"]:not(.is-active) {
+    background: rgba(16, 185, 129, 0.16) !important;
+    color: #6ee7b7 !important;
+    border-color: rgba(52, 211, 153, 0.4) !important;
+}
+
+html[data-theme="dark"] .lst-origin-chip[data-origin="jdih_bpk"] {
+    background: rgba(245, 158, 11, 0.16) !important;
+    color: #fcd34d !important;
+    border-color: rgba(251, 191, 36, 0.4) !important;
+}
+
+html[data-theme="dark"] .lst-origin-chip[data-origin="zenodo"] {
+    background: rgba(14, 165, 233, 0.16) !important;
+    color: #7dd3fc !important;
+    border-color: rgba(56, 189, 248, 0.4) !important;
+}
+
+html[data-theme="dark"] .lst-jauthors-box,
+html[data-theme="dark"] .lst-jauthor-extra-row {
+    background: #111c33 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .lst-jauthor-add-btn {
+    background: rgba(99, 102, 241, 0.2) !important;
+    border-color: rgba(129, 140, 248, 0.4) !important;
+    color: #c7d2fe !important;
+}
+
+html[data-theme="dark"] .lst-jauthor-del-btn {
+    background: rgba(239, 68, 68, 0.2) !important;
+    border-color: rgba(248, 113, 113, 0.4) !important;
+    color: #fca5a5 !important;
+}
+
+/* Form Controls, Custom Selects & Date/Year Pickers */
+html[data-theme="dark"] #app-dashboard-shell input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-theme="dark"] #app-dashboard-shell textarea,
+html[data-theme="dark"] #app-dashboard-shell select,
+html[data-theme="dark"] [id*="modal"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-theme="dark"] [id*="modal"] textarea,
+html[data-theme="dark"] [id*="modal"] select,
+html[data-theme="dark"] .project-sidebar input[type="search"],
+html[data-theme="dark"] .outline-rq-input,
+html[data-theme="dark"] .lst-select-trigger,
+html[data-theme="dark"] .lst-date-trigger {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell input:focus,
+html[data-theme="dark"] #app-dashboard-shell textarea:focus,
+html[data-theme="dark"] #app-dashboard-shell select:focus {
+    background-color: #1e293b !important;
+    border-color: #818cf8 !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell input::placeholder,
+html[data-theme="dark"] #app-dashboard-shell textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .lst-select-menu,
+html[data-theme="dark"] .lst-cal-popover {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    box-shadow: 0 18px 40px -10px rgba(2, 6, 23, 0.72) !important;
+}
+
+html[data-theme="dark"] .lst-select-opt {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .lst-select-opt:hover {
+    background: #1e293b;
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .lst-select-opt.is-selected {
+    background: rgba(99, 102, 241, 0.24);
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] .lst-cal-title {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .lst-cal-nav,
+html[data-theme="dark"] .lst-cal-year-btn {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .lst-cal-year-btn:hover,
+html[data-theme="dark"] .lst-cal-day:hover {
+    background: rgba(99, 102, 241, 0.24);
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] .lst-cal-year-btn.is-selected,
+html[data-theme="dark"] .lst-cal-day.is-selected {
+    background: #6366f1;
+    border-color: #6366f1;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .lst-cal-day {
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .lst-cal-quick-row {
+    border-top-color: #1e293b;
+}
+
+html[data-theme="dark"] .lst-cal-quick-btn {
+    background: rgba(99, 102, 241, 0.2) !important;
+    border-color: rgba(129, 140, 248, 0.45) !important;
+    color: #c7d2fe !important;
+}
+
+html[data-theme="dark"] .lst-year-pop-btn {
+    background: rgba(99, 102, 241, 0.22);
+    border-color: rgba(129, 140, 248, 0.45);
+    color: #c7d2fe;
+}
+
+/* Secondary Buttons & Toolbars */
+html[data-theme="dark"] #app-dashboard-shell .btn-secondary,
+html[data-theme="dark"] #btn-edit-project-meta,
+html[data-theme="dark"] #btn-toggle-rq-panel,
+html[data-theme="dark"] #btn-add-custom-section,
+html[data-theme="dark"] #btn-humanize-draft,
+html[data-theme="dark"] #btn-ai-judge-draft,
+html[data-theme="dark"] #btn-toggle-version-history {
+    background: #1e293b !important;
+    color: #f1f5f9 !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell .btn-secondary:hover,
+html[data-theme="dark"] #btn-edit-project-meta:hover,
+html[data-theme="dark"] #btn-toggle-rq-panel:hover,
+html[data-theme="dark"] #btn-add-custom-section:hover,
+html[data-theme="dark"] #btn-humanize-draft:hover,
+html[data-theme="dark"] #btn-ai-judge-draft:hover,
+html[data-theme="dark"] #btn-toggle-version-history:hover {
+    background: rgba(99, 102, 241, 0.22) !important;
+    color: #c7d2fe !important;
+    border-color: rgba(129, 140, 248, 0.5) !important;
+}
+
+html[data-theme="dark"] #btn-reset-outline,
+html[data-theme="dark"] #btn-rewrite-section {
+    background: rgba(239, 68, 68, 0.16) !important;
+    color: #fca5a5 !important;
+    border-color: rgba(248, 113, 113, 0.4) !important;
+}
+
+html[data-theme="dark"] #btn-reset-outline:hover,
+html[data-theme="dark"] #btn-rewrite-section:hover {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    border-color: #dc2626 !important;
+}
+
+/* Dropzones, Arsip Restore Bar, Bantuan Tugas, Pertanyaan Kritis, PPT & Filter Bars */
+html[data-theme="dark"] #sb-restore-toolbar {
+    background: rgba(20, 184, 166, 0.12) !important;
+    border-color: rgba(45, 212, 191, 0.45) !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] #sb-restore-toolbar span {
+    color: #a5b4fc !important;
+}
+
+html[data-theme="dark"] .asg-dropzone,
+html[data-theme="dark"] .lst-upload-card {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+    border-color: #6366f1 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .asg-dropzone:hover,
+html[data-theme="dark"] .asg-dropzone.is-dragover,
+html[data-theme="dark"] .lst-upload-card:hover,
+html[data-theme="dark"] .lst-upload-card.is-dragover {
+    background: rgba(99, 102, 241, 0.22) !important;
+    border-color: #818cf8 !important;
+}
+
+html[data-theme="dark"] .asg-drop-icon,
+html[data-theme="dark"] .lst-upload-card .lst-upload-badge {
+    background: rgba(99, 102, 241, 0.22) !important;
+    color: #a5b4fc !important;
+}
+
+html[data-theme="dark"] .lst-upload-card.has-file {
+    background: rgba(16, 185, 129, 0.16) !important;
+    border-color: #34d399 !important;
+}
+
+html[data-theme="dark"] .lst-upload-card.has-file .lst-upload-badge {
+    background: rgba(16, 185, 129, 0.24) !important;
+    color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"] .asg-progress-track {
+    background: #1e293b !important;
+}
+
+html[data-theme="dark"] .asg-panel,
+html[data-theme="dark"] .asg-summary-grid,
+html[data-theme="dark"] .asg-q-card,
+html[data-theme="dark"] .cq-card,
+html[data-theme="dark"] .cq-source-bar,
+html[data-theme="dark"] .lst-src-filter-bar,
+html[data-theme="dark"] .lst-unified-result-card,
+html[data-theme="dark"] .ppt-style-btn,
+html[data-theme="dark"] .ppt-tpl-card {
+    background: #111c33 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .asg-check-row,
+html[data-theme="dark"] .ppt-style-sub,
+html[data-theme="dark"] .ppt-tpl-desc,
+html[data-theme="dark"] .lst-upload-sub {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .ppt-style-title,
+html[data-theme="dark"] .ppt-tpl-name,
+html[data-theme="dark"] .lst-upload-title {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .ppt-style-btn:hover,
+html[data-theme="dark"] .ppt-tpl-card:hover {
+    background: #16223d !important;
+    border-color: #6366f1 !important;
+}
+
+html[data-theme="dark"] .ppt-style-btn.active,
+html[data-theme="dark"] .ppt-tpl-card.active {
+    background: rgba(99, 102, 241, 0.22) !important;
+    border-color: #818cf8 !important;
+}
+
+html[data-theme="dark"] .ppt-tpl-footer {
+    border-top-color: #1e293b !important;
+}
+
+html[data-theme="dark"] .ppt-tpl-preview-btn {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .ppt-tpl-preview-btn:hover {
+    background: #312e81 !important;
+    border-color: #818cf8 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .ppt-filter-pill {
+    background: #111c33 !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .ppt-filter-pill.active {
+    background: #6366f1 !important;
+    border-color: #6366f1 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .ppt-modal-dialog {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #ppt-modal-title {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #ppt-modal-desc,
+html[data-theme="dark"] #ppt-modal-slide-counter {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .ppt-modal-thumb {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .ppt-modal-thumb-lbl {
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .cq-box-claim {
+    background: #1e293b !important;
+    border-left-color: #64748b !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .cq-box-fact {
+    background: rgba(217, 119, 6, 0.16) !important;
+    border-left-color: #f59e0b !important;
+    color: #fde68a !important;
+}
+
+html[data-theme="dark"] .cq-clue-details {
+    background: rgba(99, 102, 241, 0.16) !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .cq-clue-details summary,
+html[data-theme="dark"] .cq-source-link {
+    color: #a5b4fc !important;
+}
+
+html[data-theme="dark"] .lst-src-pill {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+/* --- 5. Comprehensive Inline-Style Remapping (Hex + Browser rgb()) --- */
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#fff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #fff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#ffffff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #ffffff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background-color:#fff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background-color: #fff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(255, 255, 255)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#f8fafc"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #f8fafc"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(248, 250, 252)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#f1f5f9"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #f1f5f9"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(241, 245, 249)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#e2e8f0"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #e2e8f0"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(226, 232, 240)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#fcfcfd"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #fcfcfd"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#f8f9fa"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #f8f9fa"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(248, 249, 250)"] {
+    background-color: #111c33 !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="linear-gradient(135deg, #f8fafc"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="linear-gradient(180deg, #f5f3ff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="linear-gradient(135deg, #eef2ff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(245, 243, 255) 0%"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(248, 250, 252) 0%"] {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%) !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#eef2ff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #eef2ff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(238, 242, 255)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#e0e7ff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #e0e7ff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(224, 231, 255)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#eff6ff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #eff6ff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#e0f2fe"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #e0f2fe"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#dbeafe"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #dbeafe"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#f5f3ff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #f5f3ff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(245, 243, 255)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#eef9ff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #eef9ff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#f0f9ff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #f0f9ff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#f3e8ff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #f3e8ff"] {
+    background-color: rgba(99, 102, 241, 0.18) !important;
+    border-color: rgba(129, 140, 248, 0.38) !important;
+}
+
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#ecfdf5"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #ecfdf5"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(236, 253, 245)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#f0fdfa"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #f0fdfa"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(240, 253, 250)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#d1fae5"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #d1fae5"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(209, 250, 229)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#dcfce7"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #dcfce7"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#ccfbf1"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #ccfbf1"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#f0fdf4"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #f0fdf4"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(240, 253, 244)"] {
+    background-color: rgba(16, 185, 129, 0.16) !important;
+    border-color: rgba(52, 211, 153, 0.38) !important;
+}
+
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#fef3c7"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #fef3c7"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(254, 243, 199)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#fffbeb"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #fffbeb"] {
+    background-color: rgba(245, 158, 11, 0.16) !important;
+    border-color: rgba(251, 191, 36, 0.38) !important;
+}
+
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#fef2f2"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #fef2f2"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#fee2e2"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #fee2e2"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(254, 226, 226)"] {
+    background-color: rgba(239, 68, 68, 0.16) !important;
+    border-color: rgba(248, 113, 113, 0.38) !important;
+}
+
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#0f172a"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #0f172a"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(15, 23, 42)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#1e293b"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #1e293b"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#1e1b4b"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #1e1b4b"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#333"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #333"] {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#334155"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #334155"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(51, 65, 85)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#475569"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #475569"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(71, 85, 105)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#555"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #555"] {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#64748b"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #64748b"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(100, 116, 139)"] {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#4f46e5"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #4f46e5"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(79, 70, 229)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#4338ca"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #4338ca"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(67, 56, 202)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#3730a3"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #3730a3"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(55, 48, 163)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#312e81"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #312e81"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#5b21b6"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(91, 33, 182)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#4c1d95"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#6b21a8"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#1e40af"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#1d4ed8"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #1d4ed8"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#0369a1"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #0369a1"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#075985"] {
+    color: #a5b4fc !important;
+}
+
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#059669"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #059669"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#047857"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #047857"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(4, 120, 87)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#065f46"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(6, 95, 70)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#166534"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #166534"] {
+    color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#78350f"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #78350f"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#92400e"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #92400e"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#b45309"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#d97706"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #d97706"] {
+    color: #fcd34d !important;
+}
+
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#991b1b"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#b91c1c"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #b91c1c"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(185, 28, 28)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#dc2626"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #dc2626"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(220, 38, 38)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color:#be123c"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="color: #be123c"] {
+    color: #fca5a5 !important;
+}
+
+/* Dropdown Akun & Tombol Solid CTA */
+html[data-theme="dark"] #btn-dash-upgrade {
+    color: #fcd34d !important;
+}
+
+html[data-theme="dark"] #btn-dash-admin {
+    color: #6ee7b7 !important;
+}
+
+/* Modal Upgrade Paket (Pro & Ultra Tier Cards) */
+html[data-theme="dark"] .upg-modal-dialog {
+    background: #0f172a !important;
+    border: 1px solid #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .upg-modal-body {
+    background: #0b1120 !important;
+}
+
+html[data-theme="dark"] .upg-tier-card {
+    background: #111c33 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .upg-tier-card[data-upg-card="ultra"] {
+    background: linear-gradient(165deg, rgba(69, 26, 3, 0.42) 0%, #111c33 55%) !important;
+    border-color: rgba(251, 191, 36, 0.4) !important;
+}
+
+html[data-theme="dark"] .upg-tier-card.is-selected {
+    border-color: #818cf8 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25) !important;
+}
+
+html[data-theme="dark"] .upg-tier-name {
+    color: #a5b4fc !important;
+}
+
+html[data-theme="dark"] .upg-tier-card[data-upg-card="ultra"] .upg-tier-name {
+    color: #fcd34d !important;
+}
+
+html[data-theme="dark"] .upg-price {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .upg-price span {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .upg-feat-list,
+html[data-theme="dark"] .upg-feat-list li {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .upg-feat-list strong {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #upg-extend-pro-row {
+    background: rgba(99, 102, 241, 0.16) !important;
+    border-color: rgba(129, 140, 248, 0.38) !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] #upg-extend-pro-row .btn-req-upgrade {
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+    border-color: #6366f1 !important;
+}
+
+html[data-theme="dark"] #upg-max-tier-panel {
+    background: linear-gradient(135deg, rgba(49, 46, 129, 0.45) 0%, #111c33 100%) !important;
+    border-color: rgba(129, 140, 248, 0.45) !important;
+}
+
+html[data-theme="dark"] .upg-note-label {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] #upg-order-note {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #upg-orders-history {
+    color: #cbd5e1 !important;
+    border-top-color: #1e293b !important;
+}
+
+html[data-theme="dark"] #upg-reason-banner {
+    color: #fde68a !important;
+}
+
+html[data-theme="dark"] .upg-btn-back {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .upg-btn-back:hover {
+    background: #334155 !important;
+}
+
+html[data-theme="dark"] .upg-qris-box,
+html[data-theme="dark"] .upg-proof-drop {
+    background: #111c33 !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .upg-qris-placeholder {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .upg-amount-box {
+    background: rgba(79, 70, 229, 0.16) !important;
+    border-color: rgba(129, 140, 248, 0.4) !important;
+}
+
+html[data-theme="dark"] .upg-amount-val {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .upg-btn-copy {
+    background: #1e293b !important;
+    border-color: rgba(129, 140, 248, 0.45) !important;
+    color: #c7d2fe !important;
+}
+
+html[data-theme="dark"] .upg-proof-drop input[type="file"] {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] #upg-qris-note {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #app-dashboard-shell .btn-primary,
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#4f46e5"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #4f46e5"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#4338ca"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #4338ca"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(79, 70, 229)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="rgb(67, 56, 202)"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#059669"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #059669"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#047857"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#28a745"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#0284c7"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #0284c7"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#007bff"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#2b579a"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#d9534f"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background:#dc2626"],
+html[data-theme="dark"] :is(#app-dashboard-shell, [id*="modal"]) [style*="background: #dc2626"] {
+    color: #ffffff !important;
+}
+
+/* --- 6. Landing Page Dark Mode (Termasuk Showcase Preview & Tiles) --- */
+html[data-theme="dark"] #app-landing-shell,
+html[data-theme="dark"] #app-landing-shell .lst-hero,
+html[data-theme="dark"] #app-landing-shell .lst-section,
+html[data-theme="dark"] #app-landing-shell .lst-section-alt,
+html[data-theme="dark"] #app-landing-shell .lst-footer {
+    background: #0b1120 !important;
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-hero-copy h1,
+html[data-theme="dark"] #app-landing-shell .lst-section h2,
+html[data-theme="dark"] #app-landing-shell .lst-tile h3,
+html[data-theme="dark"] #app-landing-shell .lst-step h3,
+html[data-theme="dark"] #app-landing-shell .lst-mock-item strong,
+html[data-theme="dark"] #app-landing-shell .lst-mock-ref strong,
+html[data-theme="dark"] #app-landing-shell .lst-mock-ppt-opt strong {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-hero-copy p,
+html[data-theme="dark"] #app-landing-shell .lst-section-sub,
+html[data-theme="dark"] #app-landing-shell .lst-tile p,
+html[data-theme="dark"] #app-landing-shell .lst-step p,
+html[data-theme="dark"] #app-landing-shell .lst-mock-item span,
+html[data-theme="dark"] #app-landing-shell .lst-mock-menu small,
+html[data-theme="dark"] #app-landing-shell .lst-mock-ref small,
+html[data-theme="dark"] #app-landing-shell .lst-mock-pane {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-btn-outline,
+html[data-theme="dark"] #app-landing-shell .lst-ctrl-btn {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-pill-indigo,
+html[data-theme="dark"] #app-landing-shell .lst-mini-badge,
+html[data-theme="dark"] #app-landing-shell .lst-mini-btn-soft {
+    background: rgba(99, 102, 241, 0.22) !important;
+    border-color: rgba(129, 140, 248, 0.4) !important;
+    color: #c7d2fe !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-showcase-shell,
+html[data-theme="dark"] #app-landing-shell .lst-browser-frame,
+html[data-theme="dark"] #app-landing-shell .lst-slides-viewport,
+html[data-theme="dark"] #app-landing-shell .lst-mock-main,
+html[data-theme="dark"] #app-landing-shell .lst-tile,
+html[data-theme="dark"] #app-landing-shell .lst-step,
+html[data-theme="dark"] #app-landing-shell .lst-mock-item,
+html[data-theme="dark"] #app-landing-shell .lst-mock-pane,
+html[data-theme="dark"] #app-landing-shell .lst-mock-ref,
+html[data-theme="dark"] #app-landing-shell .lst-mock-ppt-opt {
+    background: #0f172a !important;
+    border-color: #1e293b !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-mock-pane.success {
+    background: rgba(16, 185, 129, 0.14) !important;
+    border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-browser-bar,
+html[data-theme="dark"] #app-landing-shell .lst-mock-side,
+html[data-theme="dark"] #app-landing-shell .lst-tab,
+html[data-theme="dark"] #app-landing-shell .lst-carousel-controls,
+html[data-theme="dark"] #app-landing-shell .lst-mock-searchbar,
+html[data-theme="dark"] #app-landing-shell .mini-slide-card span {
+    background: #111c33 !important;
+    border-color: #1e293b !important;
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-tab.active,
+html[data-theme="dark"] #app-landing-shell .lst-mock-menu.active {
+    background: rgba(99, 102, 241, 0.22) !important;
+    color: #c7d2fe !important;
+    border-color: rgba(129, 140, 248, 0.45) !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-url-bar,
+html[data-theme="dark"] #app-landing-shell .lst-mock-hero {
+    background: #1e293b !important;
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-tile-link {
+    color: #a5b4fc !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-step-num {
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-mock-layout {
+    background: #0f172a !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-mock-menu {
+    background: transparent !important;
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-mock-hero h4,
+html[data-theme="dark"] #app-landing-shell .lst-sec-head h2 {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-mock-hero p,
+html[data-theme="dark"] #app-landing-shell .lst-sec-head p {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-mock-pills span {
+    background: rgba(99, 102, 241, 0.2) !important;
+    color: #c7d2fe !important;
+    border-color: rgba(129, 140, 248, 0.35) !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-tile:hover {
+    background: #16223d !important;
+    border-color: #6366f1 !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-mock-ico.indigo,
+html[data-theme="dark"] #app-landing-shell .lst-tile-ico.indigo,
+html[data-theme="dark"] #app-landing-shell .lst-tile-ico.purple,
+html[data-theme="dark"] #app-landing-shell .lst-mock-ico.purple {
+    background: rgba(99, 102, 241, 0.2) !important;
+    color: #a5b4fc !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-mock-ico.green,
+html[data-theme="dark"] #app-landing-shell .lst-tile-ico.emerald {
+    background: rgba(16, 185, 129, 0.2) !important;
+    color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-tile-ico.cyan {
+    background: rgba(6, 182, 212, 0.2) !important;
+    color: #67e8f9 !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .tag-blue {
+    background: rgba(59, 130, 246, 0.2) !important;
+    color: #93c5fd !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .tag-emerald {
+    background: rgba(16, 185, 129, 0.2) !important;
+    color: #6ee7b7 !important;
+}
+
+
+/* --- AI Engine Selector Bar (Dark Mode) --- */
+html[data-theme="dark"] .ai-engine-bar {
+    background: #111c33 !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .ai-engine-label {
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .ai-engine-pill {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .ai-engine-pill.is-active {
+    background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
+    border-color: #818cf8 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .ai-engine-pill[data-ai-engine="ultra_premium"].is-active {
+    background: linear-gradient(135deg, #4338ca, #7c3aed) !important;
+    border-color: #a78bfa !important;
+}
+
+html[data-theme="dark"] .ai-engine-pill.is-locked {
+    background: #0f172a !important;
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .ai-engine-hint {
+    color: #94a3b8 !important;
+}
+
+
+/* --- Tier Lock Overlay & Cards (Dark Mode) --- */
+html[data-theme="dark"] .tier-lock-overlay {
+    background: rgba(11, 17, 32, 0.78) !important;
+}
+
+html[data-theme="dark"] .tier-lock-overlay--compact {
+    background: rgba(15, 23, 42, 0.88) !important;
+}
+
+html[data-theme="dark"] .tier-lock-card {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: rgba(129, 140, 248, 0.35) !important;
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.65) !important;
+}
+
+html[data-theme="dark"] .tier-lock-icon {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed) !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .tier-lock-pill {
+    background: rgba(99, 102, 241, 0.22) !important;
+    color: #c7d2fe !important;
+    border-color: rgba(129, 140, 248, 0.4) !important;
+}
+
+html[data-theme="dark"] .tier-lock-title {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .tier-lock-sub {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .tier-nav-lock-pill {
+    background: rgba(99, 102, 241, 0.24) !important;
+    color: #c7d2fe !important;
+}
+
+
+html[data-theme="dark"] .ai-quota-chip {
+    background: rgba(99, 102, 241, 0.24) !important;
+    color: #c7d2fe !important;
+    border-color: rgba(129, 140, 248, 0.4) !important;
+}
+
+html[data-theme="dark"] .ai-engine-pill.is-active .ai-quota-chip {
+    background: rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+html[data-theme="dark"] .ai-quota-chip.is-empty {
+    background: rgba(239, 68, 68, 0.22) !important;
+    color: #fca5a5 !important;
+    border-color: rgba(248, 113, 113, 0.45) !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-demo-copy h3 {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-demo-copy p,
+html[data-theme="dark"] #app-landing-shell .lst-demo-bullets li {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-demo-video-frame {
+    background: #0b1120 !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-slide-nav-btn {
+    background: rgba(15, 23, 42, 0.9) !important;
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] #app-landing-shell .lst-slide-nav-btn:hover {
+    background: #6366f1 !important;
+    border-color: #6366f1 !important;
+    color: #ffffff !important;
+}

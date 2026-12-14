@@ -1,0 +1,12 @@
+/* ==========================================================================
+   Lazy Student Tools — Modular Stylesheet Entrypoint
+   Cascade order preserved identically via @import
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('./parts/01-base-workspace.css');
+@import url('./parts/02-sidebar-modals.css');
+@import url('./parts/03-landing.css');
+@import url('./parts/04-forms-popups.css');
+@import url('./parts/05-search-filters-forms.css');
+@import url('./parts/06-ui-polish.css');
+@import url('./parts/07-dark-theme.css');

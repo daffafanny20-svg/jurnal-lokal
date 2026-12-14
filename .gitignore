@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+local_api_settings.json
+*.db
+*.sqlite
+*.sqlite3
+exports/
+backend/data/
