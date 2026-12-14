@@ -32,7 +32,7 @@
                 </div>
                 <div>
                     <label style="display:block; font-size:0.74rem; font-weight:600; margin-bottom:4px;">Afiliasi / Institusi (Kota, Negara):</label>
-                    <input type="text" class="lst-ja-aff" placeholder="Contoh: UIN SATU Tulungagung, Tulungagung, Indonesia" value="${(data.affiliation || '').replace(/"/g, '&quot;')}" style="width:100%; height:38px;">
+                    <input type="text" class="lst-ja-aff" placeholder="Contoh: Universitas / Institusi, Kota, Indonesia" value="${(data.affiliation || '').replace(/"/g, '&quot;')}" style="width:100%; height:38px;">
                 </div>
                 <div>
                     <label style="display:block; font-size:0.74rem; font-weight:600; margin-bottom:4px;">Email Penulis ${idx}:</label>
@@ -79,7 +79,7 @@
         let box = document.getElementById('lst-journal-authors-box');
         if (!box) {
             const saved = getSavedJournalMeta();
-            const defaultAff = saved.affiliation || 'Universitas Islam Negeri Sayyid Ali Rahmatullah Tulungagung, Tulungagung, Indonesia';
+            const defaultAff = saved.affiliation || '';
             const defaultEmail = saved.email || '';
 
             // Temukan baris yang membungkus Nama Penulis & NIM agar bersandingan rapi tepat di bawahnya
@@ -103,11 +103,11 @@
                 <div class="lst-jauthor-grid">
                     <div>
                         <label for="init-journal-aff1" style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Afiliasi / Institusi Penulis 1 (Kota, Negara):</label>
-                        <input type="text" id="init-journal-aff1" placeholder="Contoh: UIN SATU Tulungagung, Tulungagung, Indonesia" value="${defaultAff.replace(/"/g, '&quot;')}" style="width:100%; height:38px;">
+                        <input type="text" id="init-journal-aff1" placeholder="Contoh: Universitas / Institusi, Kota, Indonesia" value="${defaultAff.replace(/"/g, '&quot;')}" style="width:100%; height:38px;">
                     </div>
                     <div>
                         <label for="init-journal-email1" style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Email Penulis 1:</label>
-                        <input type="email" id="init-journal-email1" placeholder="contoh@uinsatu.ac.id" value="${defaultEmail.replace(/"/g, '&quot;')}" style="width:100%; height:38px;">
+                        <input type="email" id="init-journal-email1" placeholder="penulis@email.ac.id" value="${defaultEmail.replace(/"/g, '&quot;')}" style="width:100%; height:38px;">
                     </div>
                 </div>
                 <div id="lst-jauthors-extra-list"></div>

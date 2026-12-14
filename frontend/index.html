@@ -133,13 +133,87 @@
             color: #6ee7b7;
             border-color: rgba(52, 211, 153, 0.45);
         }
+        /* Perbaikan tata letak header & jarak konten utama agar tidak terpotong */
+        .app-header {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 900 !important;
+            height: auto !important;
+            min-height: 60px !important;
+            padding: 10px 20px !important;
+            box-sizing: border-box !important;
+        }
+        .app-header-inner {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 12px !important;
+            max-width: 1120px !important;
+            width: 100% !important;
+            margin: 0 auto !important;
+            flex-wrap: wrap !important;
+        }
+        .app-header-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .app-header-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-left: auto;
+        }
+        .app-header h1 {
+            margin: 0 !important;
+            font-size: 1.15rem !important;
+            line-height: 1.2 !important;
+        }
+        .app-header h1::after {
+            content: none !important;
+            display: none !important;
+        }
+        .app-header-right > button {
+            min-height: 36px !important;
+            padding: 6px 12px !important;
+            font-size: 12.5px !important;
+        }
+        .app-main {
+            max-width: 980px !important;
+            margin: 0 auto !important;
+            padding: 28px 20px 64px !important;
+            position: relative !important;
+            z-index: 1 !important;
+        }
+        .home-hero-banner {
+            margin-top: 0 !important;
+            padding: 20px 24px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 16px !important;
+            flex-wrap: wrap !important;
+        }
+        #local-api-warning-banner {
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 14px !important;
+            flex-wrap: nowrap !important;
+        }
+        @media (max-width: 640px) {
+            #local-api-warning-banner {
+                flex-wrap: wrap !important;
+            }
+        }
     </style>
 </head>
 <body>
 <div id="app-dashboard-shell" style="display:block;">
     <header class="app-header">
         <div class="app-header-inner">
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div class="app-header-left">
                 <h1 id="header-brand-home" style="cursor:pointer; display:inline-flex; align-items:center; gap:9px; margin:0;" title="Kembali ke Beranda Jurnal">
                     <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
                         <defs>
@@ -163,7 +237,7 @@
                     <button id="btn-header-redo" type="button" title="Maju (Redo)" disabled style="background:rgba(255,255,255,0.07); color:#fff; border:1px solid rgba(255,255,255,0.14); padding:5px 10px; border-radius:7px; font-size:12.5px; font-weight:600; cursor:pointer;">Redo &#8594;</button>
                 </div>
             </div>
-            <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-left:auto;">
+            <div class="app-header-right">
                 <button id="btn-topbar-open-sidebar" type="button" style="background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.22); padding:6px 12px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer;">
                     &#9776; Arsip Jurnal
                 </button>

@@ -1,10 +1,11 @@
 import os
+import sys
 from pathlib import Path
 from typing import Any, Dict, Optional
 from dotenv import dotenv_values
 from backend.app.config import settings
 
-ROOT_DIR = Path(__file__).resolve().parents[3]
+ROOT_DIR = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parents[3]
 ENV_PATH = ROOT_DIR / ".env"
 
 PROVIDER_PRESETS: Dict[str, Dict[str, str]] = {

@@ -25,22 +25,18 @@ async function init() {
     mainEl.innerHTML = `
         <div style="max-width:880px; margin:0 auto;">
             <div class="home-hero-banner" style="margin-bottom:16px;">
-                <div style="max-width:560px;">
+                <div style="width:100%;">
                     <span class="badge" style="margin-bottom:8px; background:#ecfdf5; color:#047857;">Mode Lokal &bull; Khusus Artikel Jurnal</span>
-                    <h2 style="font-size:1.45rem; margin-bottom:6px; line-height:1.3;">Penulisan Artikel Jurnal Ilmiah dari 0</h2>
+                    <h2 style="font-size:1.45rem; margin:0 0 6px 0; line-height:1.3;">Penulisan Artikel Jurnal Ilmiah dari 0</h2>
                     <p style="margin:0; color:#475569; font-size:0.9rem;">Cari sumber referensi ilmiah langsung di dalam proyek jurnal, unggah template <strong>.docx</strong> jurnal tujuan secara otomatis, susun outline IMRaD, dan ekspor ke Word menggunakan API pribadi Anda.</p>
-                </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <button type="button" id="btn-hero-open-sidebar" class="btn-secondary" style="padding:10px 14px;">&#9776; Arsip Jurnal</button>
-                    <button type="button" id="btn-hero-open-api" class="btn-primary" style="background:#4f46e5; padding:10px 14px;">&#9881; Pengaturan API</button>
                 </div>
             </div>
 
-            <div id="local-api-warning-banner" style="display:none; margin-bottom:14px; padding:12px 15px; border-radius:10px; border:1px solid #fcd34d; background:#fffbeb; color:#92400e; font-size:13px; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-                <div>
+            <div id="local-api-warning-banner" style="display:none; margin-bottom:16px; padding:12px 16px; border-radius:10px; border:1px solid #fcd34d; background:#fffbeb; color:#92400e; font-size:13px;">
+                <div style="flex:1; min-width:240px;">
                     <strong>API LLM belum diatur.</strong> Pencarian sumber tetap bisa dipakai, tetapi untuk membuat outline, menulis jurnal, dan analisis AI template <code>.docx</code>, masukkan Base URL, API Key, dan Model Anda terlebih dahulu.
                 </div>
-                <button type="button" id="btn-banner-open-api" style="background:#d97706; color:#fff; border:none; padding:7px 13px; border-radius:7px; font-weight:700; cursor:pointer;">Atur API Sekarang</button>
+                <button type="button" id="btn-banner-open-api" style="background:#d97706; color:#fff; border:none; padding:8px 14px; border-radius:7px; font-weight:700; cursor:pointer; flex-shrink:0; white-space:nowrap;">Atur API Sekarang</button>
             </div>
 
             <div id="project-form-wrapper">

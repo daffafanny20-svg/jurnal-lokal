@@ -1,7 +1,10 @@
 import os
+import sys
 from pathlib import Path
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_APP_DIR = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
@@ -89,7 +92,7 @@ class Settings(BaseSettings):
         return v.strip() if isinstance(v, str) else (v or "")
 
     model_config = SettingsConfigDict(
-        env_file=str(Path(__file__).resolve().parents[2] / ".env"),
+        env_file=str(_APP_DIR / ".env"),
         env_file_encoding="utf-8-sig",
         extra="ignore",
     )

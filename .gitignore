@@ -9,3 +9,6 @@ local_api_settings.json
 *.sqlite3
 exports/
 backend/data/
+build/
+dist/
+output_installer/

@@ -1,3 +1,4 @@
+import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, Request
@@ -21,8 +22,9 @@ from backend.app.routers import (
     zotero_local_connect,
 )
 
-BASE_DIR = Path(__file__).resolve().parents[2]
-FRONTEND_DIR = BASE_DIR / "frontend"
+BASE_DIR = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parents[2]
+BUNDLE_DIR = Path(getattr(sys, "_MEIPASS", BASE_DIR))
+FRONTEND_DIR = (BUNDLE_DIR / "frontend") if (BUNDLE_DIR / "frontend").exists() else (BASE_DIR / "frontend")
 EXPORTS_DIR = BASE_DIR / "exports"
 DATA_DIR = BASE_DIR / "backend" / "data"
 
