@@ -6,8 +6,6 @@ title Build EXE & Installer - JurnalKu Lokal
 set "PY_EXE="
 if exist ".venv\Scripts\python.exe" (
     set "PY_EXE=.venv\Scripts\python.exe"
-) else if exist "D:\app-skripsi\.venv\Scripts\python.exe" (
-    set "PY_EXE=D:\app-skripsi\.venv\Scripts\python.exe"
 ) else (
     where python >nul 2>&1
     if not errorlevel 1 set "PY_EXE=python"
