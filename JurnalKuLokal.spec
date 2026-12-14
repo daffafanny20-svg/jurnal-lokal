@@ -35,9 +35,14 @@ hiddenimports = [
     "openpyxl",
     "mammoth",
     "pypdf",
+    "webview",
+    "webview.platforms.edgechromium",
+    "webview.platforms.winforms",
+    "clr",
+    "pythonnet",
 ]
 
-for pkg in ("curl_cffi", "docx", "pymupdf"):
+for pkg in ("curl_cffi", "docx", "pymupdf", "webview"):
     try:
         p_datas, p_bins, p_hidden = collect_all(pkg)
         datas += p_datas
@@ -71,7 +76,7 @@ exe = EXE(
     bootloader_ignore_signals=False,
     strip=False,
     upx=True,
-    console=True,
+    console=False,
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,

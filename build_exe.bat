@@ -30,6 +30,16 @@ if errorlevel 1 (
         exit /b 1
     )
 )
+"%PY_EXE%" -c "import webview" >nul 2>&1
+if errorlevel 1 (
+    echo Menginstal pywebview untuk jendela aplikasi desktop...
+    "%PY_EXE%" -m pip install pywebview
+    if errorlevel 1 (
+        echo [ERROR] Gagal menginstal pywebview.
+        pause
+        exit /b 1
+    )
+)
 
 echo.
 echo [1/2] Membangun dist\JurnalKuLokal\JurnalKuLokal.exe ...
